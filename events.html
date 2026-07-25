@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events — Exposing The Ordinary — Irina Holliday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#EDEAE3;
+    --ink-dim:#A6A29A;
+    --bg:#0B0B0D;
+    --bg-card:#151417;
+    --bg-card-hi:#1D1C20;
+    --red:#C81D25;
+    --blue:#4B5FE0;
+    --line:#2B2A2E;
+    --sprocket:#3A3940;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Newsreader', serif;
+    font-size:17px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--red);color:#fff;}
+
+  a{color:inherit;}
+
+  .display{
+    font-family:'Bebas Neue', sans-serif;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+    font-weight:400;
+    line-height:0.92;
+  }
+  .mono{
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    font-size:11px;
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--blue);
+    outline-offset:3px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;
+    top:0;left:0;right:0;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 5vw;
+    mix-blend-mode:difference;
+  }
+  header .brand{
+    font-family:'Bebas Neue', sans-serif;
+    font-size:20px;
+    letter-spacing:0.06em;
+    color:#fff;
+  }
+  header .brand-sub{
+    color:#fff;
+    opacity:0.55;
+    font-size:10px;
+    margin-top:2px;
+  }
+  header nav{display:flex;gap:28px;}
+  header nav a{
+    color:#fff;
+    text-decoration:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+  }
+  header nav a:hover{opacity:0.6;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    height:100svh;
+    min-height:560px;
+    width:100%;
+    overflow:hidden;
+  }
+  .hero img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:50% 25%;
+    filter:grayscale(0.15) contrast(1.05);
+    transform:scale(1.02);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(11,11,13,0.15) 0%, rgba(11,11,13,0.35) 55%, rgba(11,11,13,0.96) 100%);
+  }
+  .hero-content{
+    position:absolute;
+    left:0;right:0;bottom:0;
+    padding:0 5vw 64px;
+    z-index:2;
+  }
+  .hero-eyebrow{
+    color:var(--red);
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .hero-eyebrow::before{
+    content:"";
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--red);
+    display:inline-block;
+  }
+  .hero h1{
+    font-size:clamp(48px, 11vw, 148px);
+    color:#fff;
+  }
+  .hero p.sub{
+    font-family:'Newsreader', serif;
+    font-style:italic;
+    font-size:clamp(16px,2vw,21px);
+    color:var(--ink-dim);
+    max-width:34ch;
+    margin-top:18px;
+  }
+
+  /* ---------- INTRO STRIP ---------- */
+  .intro{
+    padding:100px 5vw;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    border-bottom:1px solid var(--line);
+  }
+  .intro .label{color:var(--red);margin-bottom:20px;}
+  .intro h2{
+    font-size:clamp(28px,3.4vw,44px);
+    max-width:16ch;
+  }
+  .intro .copy{
+    font-size:18px;
+    color:var(--ink-dim);
+    max-width:52ch;
+  }
+  .intro .copy strong{color:var(--ink);font-weight:500;}
+  @media (max-width:820px){
+    .intro{grid-template-columns:1fr;gap:26px;}
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{
+    padding:120px 5vw 60px;
+  }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:56px;
+    flex-wrap:wrap;
+    gap:20px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:28px;
+  }
+  .section-head .label{color:var(--blue);margin-bottom:12px;}
+  .section-head h2{font-size:clamp(40px,6vw,86px);}
+  .section-head .count{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--ink-dim);
+    font-size:13px;
+  }
+
+  /* ---------- EVENT GROUPS ---------- */
+  .event-group{margin-bottom:64px;}
+  .event-group-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding-bottom:14px;
+    margin-bottom:2px;
+    color:var(--ink);
+  }
+  .event-group-head .mono:first-child{color:var(--red);}
+  .event-group-head .ink-dim{color:var(--ink-dim);}
+
+  .view-all{
+    color:var(--ink);
+    text-decoration:none;
+    border-bottom:1px solid var(--red);
+    padding-bottom:4px;
+    white-space:nowrap;
+  }
+  .view-all:hover{color:var(--red);}
+
+  .preview-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:2px;
+    background:var(--sprocket);
+  }
+  @media (max-width:700px){ .preview-grid{grid-template-columns:1fr;} }
+  .preview-tile{
+    display:block;
+    aspect-ratio:4/5;
+    overflow:hidden;
+    background:var(--bg-card);
+  }
+  .preview-tile img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    filter:grayscale(0.05) contrast(1.03);
+    transition:transform 0.7s cubic-bezier(.2,.7,.2,1), filter 0.5s ease;
+  }
+  .preview-tile:hover img{transform:scale(1.05); filter:grayscale(0) contrast(1.08);}
+
+  /* ---------- FILM STRIP / CONTACT SHEET GALLERY ---------- */
+  .filmstrip{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:2px;
+    background:var(--sprocket);
+  }
+  @media (max-width:980px){ .filmstrip{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .filmstrip{grid-template-columns:1fr;} }
+
+  .frame{
+    position:relative;
+    background:var(--bg-card);
+    cursor:pointer;
+    overflow:hidden;
+  }
+  .frame .sprocket-row{
+    display:flex;
+    justify-content:space-between;
+    padding:6px 10px;
+    background:#000;
+  }
+  .frame .sprocket-row span{
+    width:6px;height:9px;
+    background:var(--bg);
+    border-radius:1px;
+  }
+  .frame .sprocket-row span:nth-child(n){opacity:0.9;}
+  .frame .img-wrap{
+    position:relative;
+    aspect-ratio:4/5;
+    overflow:hidden;
+  }
+  .frame img{
+    width:100%;height:100%;
+    object-fit:cover;
+    display:block;
+    filter:grayscale(0.05) contrast(1.03);
+    transition:transform 0.7s cubic-bezier(.2,.7,.2,1), filter 0.5s ease;
+  }
+  .frame:hover img{transform:scale(1.06);filter:grayscale(0) contrast(1.08);}
+  .frame .meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px 14px;
+    border-top:1px solid var(--line);
+  }
+  .frame .meta .fnum{color:var(--ink-dim);}
+  .frame .meta .fno-index{color:var(--red);}
+
+  .frame.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease, transform 0.7s ease;}
+  .frame.reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- STREET PLACEHOLDER ---------- */
+  .street-placeholder{
+    border:1px dashed var(--line);
+    padding:80px 6vw;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:18px;
+  }
+  .street-placeholder .label{color:var(--red);}
+  .street-placeholder h3{
+    font-size:clamp(26px,4vw,40px);
+    max-width:18ch;
+  }
+  .street-placeholder p{
+    color:var(--ink-dim);
+    max-width:48ch;
+  }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{
+    position:fixed;
+    inset:0;
+    background:rgba(6,6,7,0.96);
+    z-index:1000;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:5vw;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{
+    max-width:100%;
+    max-height:82vh;
+    object-fit:contain;
+    box-shadow:0 30px 80px rgba(0,0,0,0.6);
+  }
+  .lightbox .lb-meta{
+    position:absolute;
+    bottom:36px;left:0;right:0;
+    text-align:center;
+    color:var(--ink-dim);
+  }
+  .lightbox .lb-close{
+    position:absolute;
+    top:26px;right:5vw;
+    background:none;border:none;
+    color:var(--ink);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    cursor:pointer;
+    padding:10px;
+  }
+  .lightbox .lb-nav{
+    position:absolute;
+    top:50%;transform:translateY(-50%);
+    background:none;border:none;
+    color:var(--ink);
+    font-size:34px;
+    cursor:pointer;
+    padding:14px;
+    font-family:'Bebas Neue', sans-serif;
+  }
+  .lb-prev{left:1vw;}
+  .lb-next{right:1vw;}
+
+  /* ---------- CONTACT SECTION ---------- */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:60px;
+  }
+  @media (max-width:900px){ .contact-grid{grid-template-columns:1fr;gap:40px;} }
+
+  .social-label{color:var(--blue);margin-bottom:18px;display:block;}
+  .social-links{display:flex;flex-direction:column;gap:2px;}
+  .social-link{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 20px;
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    text-decoration:none;
+    color:var(--ink);
+    transition:border-color 0.25s ease, background 0.25s ease;
+  }
+  .social-link:hover{border-color:var(--red); background:var(--bg-card-hi);}
+  .social-name{font-family:'Newsreader', serif; font-style:italic; font-size:18px;}
+  .social-handle{color:var(--ink-dim);}
+
+  .contact-form{
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    padding:36px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  .form-row{display:flex; flex-direction:column; gap:8px;}
+  .form-row label{color:var(--ink-dim); letter-spacing:0.1em;}
+  .form-row input, .form-row select, .form-row textarea{
+    background:var(--bg);
+    border:1px solid var(--line);
+    color:var(--ink);
+    font-family:'Newsreader', serif;
+    font-size:16px;
+    padding:12px 14px;
+    resize:vertical;
+  }
+  .form-row input:focus, .form-row select:focus, .form-row textarea:focus{
+    outline:none;
+    border-color:var(--blue);
+  }
+  .form-submit{
+    align-self:flex-start;
+    background:var(--red);
+    color:#fff;
+    border:none;
+    padding:14px 30px;
+    cursor:pointer;
+    letter-spacing:0.12em;
+    transition:opacity 0.2s ease;
+  }
+  .form-submit:hover{opacity:0.85;}
+  .form-note{color:var(--ink-dim); min-height:14px;}
+  .form-note.success{color:var(--blue);}
+  .form-note.error{color:var(--red);}
+
+  /* ---------- ABOUT / CONTACT ---------- */
+  .about{
+    padding:140px 5vw;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:80px;
+    border-top:1px solid var(--line);
+  }
+  @media (max-width:900px){ .about{grid-template-columns:1fr;gap:50px;} }
+  .about h2{
+    font-size:clamp(36px,5vw,64px);
+    margin-bottom:26px;
+  }
+  .about p{
+    color:var(--ink-dim);
+    font-size:18px;
+    max-width:50ch;
+  }
+  .about p + p{margin-top:16px;}
+  .contact-card{
+    background:var(--bg-card);
+    border:1px solid var(--line);
+    padding:40px;
+  }
+  .contact-card .label{color:var(--blue);margin-bottom:24px;}
+  .contact-row{
+    display:flex;
+    justify-content:space-between;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+  }
+  .contact-row:last-child{border-bottom:none;}
+  .contact-row .k{color:var(--ink-dim);}
+  .contact-row a{text-decoration:none;color:var(--ink);}
+  .contact-row a:hover{color:var(--red);}
+
+  footer{
+    padding:34px 5vw 44px;
+    display:flex;
+    justify-content:space-between;
+    color:var(--ink-dim);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    border-top:1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-wrap">
+    <a href="index.html" style="text-decoration:none;">
+      <div class="brand">Exposing&nbsp;The&nbsp;Ordinary</div>
+      <div class="brand-sub mono">Irina Holliday</div>
+    </a>
+  </div>
+  <nav>
+    <a href="events.html">Events</a>
+    <a href="street.html">Street</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="section" style="padding-top:150px;">
+  <div class="section-head">
+    <div>
+      <a href="index.html" class="mono ink-dim" style="text-decoration:none; display:inline-block; margin-bottom:16px;">← Back home</a>
+      <div class="label mono">— Archive 01</div>
+      <h2 class="display">Events</h2>
+    </div>
+    <div class="count mono">29 frames selected</div>
+  </div>
+
+  <div class="event-group">
+    <div class="event-group-head">
+      <span class="mono">Event I</span>
+      <span class="mono ink-dim">Panel &amp; conference floor</span>
+    </div>
+    <div class="filmstrip" id="filmstrip-1"></div>
+  </div>
+
+  <div class="event-group">
+    <div class="event-group-head">
+      <span class="mono">Event II</span>
+      <span class="mono ink-dim">Talk &amp; audience, close coverage</span>
+    </div>
+    <div class="filmstrip" id="filmstrip-2"></div>
+  </div>
+</section>
+
+<footer>
+  <span>© <span id="year"></span> Exposing The Ordinary — Irina Holliday</span>
+  <span>All frames unedited from the field</span>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">Close ✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-nav lb-next" id="lbNext">›</button>
+  <div class="lb-meta mono" id="lbMeta"></div>
+</div>
+
+<script>
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const eventGroups = [
+  { name: "Event I", category: "EVENTS", stripId: "filmstrip-1", photos: [
+    {file:"DSCF0644.jpg", alt:"Speaker in red dress smiling, holding a printed report on stage"},
+    {file:"DSCF0792.jpg", alt:"Two speakers reading from a report together on stage"},
+    {file:"DSCF0813.jpg", alt:"Panelist in zebra print speaking into a microphone"},
+    {file:"DSCF0829.jpg", alt:"Speaker in red laughing on a stool mid-panel"},
+    {file:"DSCF0836.jpg", alt:"Close up of hands taking notes with a phone and notebook"},
+    {file:"DSCF0857.jpg", alt:"Speaker in red gesturing while answering a question"},
+    {file:"DSCF0876.jpg", alt:"Audience member taking notes in a notebook during the panel"},
+    {file:"DSCF0885.jpg", alt:"Speaker in red mid-conversation, viewed through the crowd"},
+    {file:"DSCF0899.jpg", alt:"Speaker gesturing mid-answer, lit in red stage light"},
+    {file:"DSCF0937.jpg", alt:"Audience member photographing the stage on her phone"},
+    {file:"DSCF0969.jpg", alt:"Woman in profile lit by blue neon in a doorway"},
+    {file:"DSCF1033.jpg", alt:"Two women talking near the bar under blue light"},
+    {file:"DSCF1132.jpg", alt:"Panelist in patterned shirt speaking animatedly with hand raised"},
+    {file:"DSCF1199.jpg", alt:"Woman reacting mid-conversation under string lights"}
+  ]},
+  { name: "Event II", category: "EVENTS", stripId: "filmstrip-2", photos: [
+    {file:"DSCF2431.jpg", alt:"Two audience members listening closely, one gesturing mid-thought"},
+    {file:"DSCF2482.jpg", alt:"Attendee smiling under a spotlight, lanyard around her neck"},
+    {file:"DSCF2527.jpg", alt:"Audience member filming the stage on his phone"},
+    {file:"DSCF2549.jpg", alt:"Woman laughing warmly while holding a drink"},
+    {file:"DSCF2579.jpg", alt:"Speaker addressing the room from behind a lectern, slide behind him"},
+    {file:"DSCF2600.jpg", alt:"Close up of hands writing notes in a pocket notebook"},
+    {file:"DSCF2613.jpg", alt:"Two audience members seated, listening attentively"},
+    {file:"DSCF2623.jpg", alt:"Printed protest materials and a book displayed on a table"},
+    {file:"DSCF2639.jpg", alt:"Man speaking mid-sentence, gesturing with a clenched hand"},
+    {file:"DSCF2747.jpg", alt:"Speaker gesturing toward a presentation slide on screen"},
+    {file:"DSCF2755.jpg", alt:"Candid moment backstage between two attendees"},
+    {file:"DSCF2770.jpg", alt:"Close portrait of a woman looking down, softly lit"},
+    {file:"DSCF2793.jpg", alt:"Woman smiling and looking off to the side, headset microphone visible"},
+    {file:"DSCF2815.jpg", alt:"Three attendees posing together, making peace signs"},
+    {file:"DSCF2825.jpg", alt:"Man in thought, hands clasped, listening intently"}
+  ]}
+];
+
+const allPhotos = [];
+eventGroups.forEach(g => g.photos.forEach(p => allPhotos.push({...p, category: g.category})));
+
+let globalIndex = 0;
+eventGroups.forEach((group) => {
+  const strip = document.getElementById(group.stripId);
+  group.photos.forEach((p) => {
+    const i = globalIndex;
+    const frame = document.createElement('div');
+    frame.className = 'frame reveal';
+    frame.dataset.index = i;
+    frame.innerHTML = `
+      <div class="sprocket-row">${Array(10).fill('<span></span>').join('')}</div>
+      <div class="img-wrap"><img src="images/${p.file}" alt="${p.alt}" loading="lazy"></div>
+      <div class="meta">
+        <span class="mono fno-index">FR.${String(i+1).padStart(2,'0')}</span>
+        <span class="mono fnum">${p.file.replace('.jpg','')}</span>
+      </div>
+    `;
+    strip.appendChild(frame);
+    globalIndex++;
+  });
+});
+
+document.querySelectorAll('.filmstrip').forEach(strip => {
+  strip.addEventListener('click', (e)=>{
+    const frame = e.target.closest('.frame');
+    if(frame){ openLB(parseInt(frame.dataset.index)); }
+  });
+});
+
+// scroll reveal
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.frame.reveal').forEach(f=>io.observe(f));
+
+// lightbox
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const lbMeta = document.getElementById('lbMeta');
+let current = 0;
+
+function openLB(i){
+  current = i;
+  const p = allPhotos[i];
+  lbImg.src = `images/${p.file}`;
+  lbImg.alt = p.alt;
+  lbMeta.textContent = `FR.${String(i+1).padStart(2,'0')} — ${p.file.replace('.jpg','')} — ${p.category}`;
+  lightbox.classList.add('open');
+}
+function closeLB(){ lightbox.classList.remove('open'); }
+function nav(dir){
+  current = (current + dir + allPhotos.length) % allPhotos.length;
+  openLB(current);
+}
+
+document.getElementById('lbClose').addEventListener('click', closeLB);
+document.getElementById('lbPrev').addEventListener('click', ()=>nav(-1));
+document.getElementById('lbNext').addEventListener('click', ()=>nav(1));
+lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) closeLB(); });
+document.addEventListener('keydown', (e)=>{
+  if(!lightbox.classList.contains('open')) return;
+  if(e.key === 'Escape') closeLB();
+  if(e.key === 'ArrowLeft') nav(-1);
+  if(e.key === 'ArrowRight') nav(1);
+});
+</script>
+
+</body>
+</html>
