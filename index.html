@@ -117,13 +117,14 @@
     text-align:center;
     white-space:nowrap;
   }
-  .logo-dot{
-    display:block;
-    width:5px;
-    height:5px;
+  .logo-o{
+    display:inline-block;
+    width:0.72em;
+    height:0.72em;
     border-radius:50%;
     background:var(--red);
-    margin:5px auto 0;
+    vertical-align:middle;
+    margin:0 0.02em 0.1em;
   }
 
   .nav-dot{
@@ -152,7 +153,6 @@
     .logo-frame{padding:6px 12px;}
     .corner{width:8px;height:8px;}
     .logo-wordmark{font-size:9.5px;letter-spacing:0.09em;}
-    .logo-dot{width:4px;height:4px;margin-top:4px;}
     header .brand-sub{font-size:7.5px;gap:5px;letter-spacing:0.06em;}
     .tagline-dot{width:3px;height:3px;}
     header nav{gap:12px;}
@@ -521,6 +521,8 @@
     transition:opacity 0.2s ease;
   }
   .form-submit:hover{opacity:0.85;}
+  .form-submit:disabled{opacity:0.55;cursor:wait;}
+  .form-honeypot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
   .form-note{color:var(--ink-dim); min-height:14px;}
   .form-note.success{color:var(--blue);}
   .form-note.error{color:var(--red);}
@@ -584,10 +586,9 @@
       <span class="corner tl"></span>
       <span class="corner br"></span>
       <div class="logo-wordmark">
-        <span>Exposing</span>
+        <span class="logo-line1">Exp<span class="logo-o"></span>sing</span>
         <span>The&nbsp;Ordinary</span>
       </div>
-      <span class="logo-dot"></span>
     </div>
     <div class="brand-sub mono">Real moments. True stories.</div>
   </a>
@@ -678,7 +679,7 @@
     <div class="label mono">— Get in touch</div>
     <div class="contact-row">
       <span class="k">Email</span>
-      <a href="mailto:hello@exposingtheordinary.co.uk">hello@exposingtheordinary.co.uk</a>
+      <a href="mailto:hello@exposingtheordinary.com">hello@exposingtheordinary.com</a>
     </div>
     <div class="contact-row">
       <span class="k">Instagram</span>
@@ -722,7 +723,7 @@
       <div class="mono social-label" style="margin-top:40px;">— Direct</div>
       <div class="contact-row">
         <span class="k">Email</span>
-        <a href="mailto:hello@exposingtheordinary.co.uk">hello@exposingtheordinary.co.uk</a>
+        <a href="mailto:hello@exposingtheordinary.com">hello@exposingtheordinary.com</a>
       </div>
       <div class="contact-row">
         <span class="k">Based in</span>
@@ -730,18 +731,21 @@
       </div>
     </div>
 
-    <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+    <form class="contact-form" id="contactForm" action="https://formsubmit.co/ajax/hello@exposingtheordinary.com" method="POST">
+      <input type="hidden" name="_subject" value="New website enquiry — Exposing the Ordinary">
+      <input type="hidden" name="_template" value="table">
+      <input class="form-honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form-row">
         <label class="mono" for="cf-name">Name</label>
-        <input type="text" id="cf-name" name="name" required>
+        <input type="text" id="cf-name" name="name" autocomplete="name" maxlength="100" required>
       </div>
       <div class="form-row">
         <label class="mono" for="cf-email">Email</label>
-        <input type="email" id="cf-email" name="email" required>
+        <input type="email" id="cf-email" name="email" autocomplete="email" maxlength="160" required>
       </div>
       <div class="form-row">
         <label class="mono" for="cf-type">Enquiry type</label>
-        <select id="cf-type" name="enquiry_type">
+        <select id="cf-type" name="enquiry_type" required>
           <option>Event coverage</option>
           <option>Editorial / documentary</option>
           <option>Print or licensing</option>
@@ -750,10 +754,10 @@
       </div>
       <div class="form-row">
         <label class="mono" for="cf-message">Message</label>
-        <textarea id="cf-message" name="message" rows="5" required></textarea>
+        <textarea id="cf-message" name="message" rows="5" maxlength="3000" required></textarea>
       </div>
       <button type="submit" class="form-submit mono">Send message</button>
-      <div class="form-note mono" id="formNote"></div>
+      <div class="form-note mono" id="formNote" role="status" aria-live="polite"></div>
     </form>
   </div>
 </section>
@@ -770,26 +774,37 @@ document.getElementById('year').textContent = new Date().getFullYear();
 const contactForm = document.getElementById('contactForm');
 const formNote = document.getElementById('formNote');
 if(contactForm){
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  const defaultButtonText = submitButton.textContent;
+
   contactForm.addEventListener('submit', async (e)=>{
     e.preventDefault();
-    formNote.textContent = 'Sending…';
+    submitButton.disabled = true;
+    submitButton.textContent = 'Sending…';
+    formNote.textContent = 'Sending your message…';
     formNote.className = 'form-note mono';
+
     try{
       const res = await fetch(contactForm.action, {
         method: 'POST',
         body: new FormData(contactForm),
         headers: { 'Accept': 'application/json' }
       });
-      if(res.ok){
-        formNote.textContent = 'Message sent — thank you.';
-        formNote.className = 'form-note mono success';
-        contactForm.reset();
-      } else {
-        throw new Error('failed');
+
+      if(!res.ok){
+        throw new Error(`Form submission failed with status ${res.status}`);
       }
+
+      formNote.textContent = 'Message sent — thank you. I’ll be in touch soon.';
+      formNote.className = 'form-note mono success';
+      contactForm.reset();
     } catch(err){
-      formNote.textContent = 'Something went wrong — email hello@exposingtheordinary.co.uk directly instead.';
+      console.error(err);
+      formNote.textContent = 'Something went wrong — email hello@exposingtheordinary.com directly instead.';
       formNote.className = 'form-note mono error';
+    } finally {
+      submitButton.disabled = false;
+      submitButton.textContent = defaultButtonText;
     }
   });
 }
