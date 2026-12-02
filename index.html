@@ -255,7 +255,7 @@
     display:inline-block;
   }
   .hero .hero-title{
-    font-size:clamp(48px, 11vw, 148px);
+    font-size:clamp(48px, min(11vw, 16vh), 148px);
     color:#fff;
   }
   .hero p.sub{
@@ -267,12 +267,44 @@
     margin-top:18px;
   }
 
-  /* ---------- HERO PROOF LINE ---------- */
-  .hero-proof{margin-top:26px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;max-width:62ch;}
-  .hero-proof .stars{color:var(--red);letter-spacing:0.18em;font-size:13px;}
-  .hero-proof q{font-family:'Newsreader', serif;font-style:italic;font-size:17px;color:#fff;quotes:"“" "”";}
-  .hero-proof a{font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px;}
-  .hero-proof a:hover{color:#fff;}
+  /* ---------- HERO POSTER QUOTES & LAURELS ---------- */
+  .hero{height:auto;min-height:max(100svh,560px);display:flex;flex-direction:column;}
+  .hero .hero-content{position:relative;flex:1;display:flex;flex-direction:column;padding-top:clamp(112px,14vh,150px);}
+  .hero .hero-content > *:not(.hero-quotes){flex:0 0 auto;}
+  .hero-quotes{margin:0 0 auto;padding:0 0 28px;list-style:none;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:24px 4vw;text-align:center;}
+  .hero-quotes li{display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .hero-quotes .q{font-size:clamp(18px,1.6vw,27px);line-height:1.02;color:#F3EEE4;letter-spacing:0.01em;text-shadow:0 1px 12px rgba(0,0,0,0.6);max-width:17ch;}
+  .hero-quotes .qs{order:-1;color:var(--red);letter-spacing:0.22em;font-size:13px;}
+  .hero-quotes .qa{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-dim);}
+  .hero-laurels{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;}
+  .laurel{display:flex;align-items:center;color:#E9E2D3;}
+  .laurel .lw{width:20px;height:58px;flex:0 0 auto;}
+  .laurel .lw-r{transform:scaleX(-1);}
+  .laurel .lt{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 3px;line-height:1.05;}
+  .laurel .l1,.laurel .l3{font-family:'IBM Plex Mono', monospace;font-size:8.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-dim);}
+  .laurel .l2{font-family:'Bebas Neue', sans-serif;font-size:26px;letter-spacing:0.03em;margin:2px 0;}
+  @media (min-width:1100px){
+    .hero-laurels{position:absolute;right:5vw;bottom:64px;margin:0;}
+  }
+  @media (min-width:901px) and (max-height:780px){
+    .hero .hero-content{padding-bottom:36px;padding-top:108px;}
+    .hero-laurels{bottom:36px !important;}
+    .hero .hero-cta{margin-top:24px;}
+    .hero p.sub{margin-top:12px;}
+  }
+  @media (max-width:900px){
+    .hero-quotes{grid-template-columns:1fr 1fr;}
+    .hero-quotes li:nth-child(n+3){display:none;}
+    .hero-quotes .q{font-size:clamp(18px,4.6vw,24px);}
+  }
+  @media (max-width:420px){
+    .laurel .lw{width:12px;height:36px;}
+    .laurel .l2{font-size:17px;}
+    .hero-laurels{gap:8px 6px;margin-top:22px;flex-wrap:nowrap;justify-content:space-between;}
+    .laurel .l1,.laurel .l3{font-size:6.5px;letter-spacing:0.08em;}
+    .laurel .lt{padding:0 1px;}
+  }
 
   /* ---------- KIND WORDS ---------- */
   .kind-words .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;background:var(--line);border:1px solid var(--line);}
@@ -768,7 +800,9 @@
 <source media="(min-aspect-ratio: 1/1)" srcset="images/home/a-woman-and-young-girl-walking-hand-wide.jpg" width="2400" height="1350"/>
 <img alt="A woman and young girl walking hand in hand through a shaft of light in a covered market" src="images/home/a-woman-and-young-girl-walking-hand.jpg" width="1200" height="1800" fetchpriority="high"/>
 </picture>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="laurel" viewBox="0 0 32 84"><g fill="currentColor"><path d="M19.1 15.2 A34 34 0 0 0 19.1 68.8" fill="none" stroke="currentColor" stroke-width="1"/><ellipse cx="18.1" cy="16.0" rx="2.6" ry="6.2" transform="rotate(-5 18.1 16.0)"/><ellipse cx="12.5" cy="22.0" rx="2.6" ry="6.2" transform="rotate(-19 12.5 22.0)"/><ellipse cx="8.5" cy="29.3" rx="2.6" ry="6.2" transform="rotate(-33 8.5 29.3)"/><ellipse cx="6.3" cy="37.3" rx="2.6" ry="6.2" transform="rotate(-47 6.3 37.3)"/><ellipse cx="6.2" cy="45.6" rx="2.6" ry="6.2" transform="rotate(-61 6.2 45.6)"/><ellipse cx="8.1" cy="53.6" rx="2.6" ry="6.2" transform="rotate(-75 8.1 53.6)"/><ellipse cx="11.8" cy="61.0" rx="2.6" ry="6.2" transform="rotate(-89 11.8 61.0)"/><ellipse cx="17.2" cy="67.3" rx="2.6" ry="6.2" transform="rotate(-103 17.2 67.3)"/></g></symbol></svg>
 <div class="hero-content">
+<ul class="hero-quotes" aria-label="What people say"><li><p class="q display">“The best photographer we have ever worked with”</p><span class="qs" aria-label="Five stars">★★★★★</span><span class="qa mono">Nick Horton · Liight</span></li><li><p class="q display">“Easily some of the best event photography I’ve seen”</p><span class="qa mono">Chris Green · SEO panelist</span></li><li><p class="q display">“You captured wonderful feelings”</p><span class="qa mono">Clara Soteras · Author</span></li><li><p class="q display">“These are amazing!”</p><span class="qa mono">Aleyda Solis · SEOFOMO</span></li></ul>
 <h1 class="hero-eyebrow mono">Candid event &amp; street photographer — Nottingham &amp; beyond</h1>
 <p class="display hero-title">Exposing<br/>The Ordinary</p>
 <p class="sub">Irina Holliday shoots the moment between the poses — candid stories and unguarded feelings, whether that's a stranger on the street or the room at your event.</p>
@@ -776,7 +810,7 @@
 <a class="btn btn-primary mono" href="#events">See the work</a>
 <a class="btn btn-ghost mono" href="#contact">Get in touch</a>
 </div>
-<p class="hero-proof"><span class="stars" aria-label="Five star Google review">★★★★★</span><q>She’s the best photographer we have ever worked with.</q><a class="mono" href="#reviews">Nick Horton, Liight</a></p>
+<ul class="hero-laurels" aria-label="As featured in"><li class="laurel"><svg class="lw" aria-hidden="true"><use href="#laurel"/></svg><span class="lt"><span class="l1">Featured in</span><span class="l2">Fujilove</span><span class="l3">Magazine · 2026</span></span><svg class="lw lw-r" aria-hidden="true"><use href="#laurel"/></svg></li><li class="laurel"><svg class="lw" aria-hidden="true"><use href="#laurel"/></svg><span class="lt"><span class="l1">Featured in</span><span class="l2">LeftLion</span><span class="l3">Magazine</span></span><svg class="lw lw-r" aria-hidden="true"><use href="#laurel"/></svg></li><li class="laurel"><svg class="lw" aria-hidden="true"><use href="#laurel"/></svg><span class="lt"><span class="l1">Featured by</span><span class="l2">Visit Notts</span><span class="l3">Instagram · Facebook</span></span><svg class="lw lw-r" aria-hidden="true"><use href="#laurel"/></svg></li></ul>
 </div>
 </section>
 <section class="intro">
