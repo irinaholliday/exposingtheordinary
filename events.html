@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://exposingtheordinary.com/images/og-image.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Two speakers reading from a report on stage, photographed candidly by Irina Holliday"/>
+<meta property="og:image:alt" content="Two speakers reading from a book on stage, photographed candidly by Irina Holliday"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -556,6 +556,8 @@
     text-transform:uppercase;
     border-top:1px solid var(--line);
   }
+
+  @media (max-width:640px){ .nav-long{display:none;} }
 </style>
 </head>
 <body>
@@ -576,6 +578,7 @@
   <nav>
     <a href="events.html">Events</a>
     <a href="street.html">Street</a>
+    <a href="/recent-work.html"><span class="nav-long">Recent </span>Work</a>
     <a href="index.html#about">About</a>
     <a href="index.html#contact">Contact</a>
     <span class="nav-dot" aria-hidden="true"></span>
@@ -595,7 +598,7 @@
   <div class="event-group">
     <div class="event-group-head">
       <span class="mono">Event I</span>
-      <span class="mono ink-dim">Panel &amp; conference floor</span>
+      <span class="mono ink-dim">Clara Soteras book presentation, London · <a href="/recent-work/clara-soteras-book-presentation-london.html" class="view-all">The story →</a></span>
     </div>
     <div class="filmstrip" id="filmstrip-1"></div>
   </div>
@@ -628,37 +631,37 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const eventGroups = [
   { name: "Event I", category: "EVENTS", stripId: "filmstrip-1", photos: [
-    {file:"DSCF0644.jpg", alt:"Speaker in red dress smiling, holding a printed report on stage"},
-    {file:"DSCF0792.jpg", alt:"Two speakers reading from a report together on stage"},
-    {file:"DSCF0813.jpg", alt:"Panelist in zebra print speaking into a microphone"},
-    {file:"DSCF0829.jpg", alt:"Speaker in red laughing on a stool mid-panel"},
-    {file:"DSCF0836.jpg", alt:"Close up of hands taking notes with a phone and notebook"},
-    {file:"DSCF0857.jpg", alt:"Speaker in red gesturing while answering a question"},
-    {file:"DSCF0876.jpg", alt:"Audience member taking notes in a notebook during the panel"},
-    {file:"DSCF0885.jpg", alt:"Speaker in red mid-conversation, viewed through the crowd"},
-    {file:"DSCF0899.jpg", alt:"Speaker gesturing mid-answer, lit in red stage light"},
-    {file:"DSCF0937.jpg", alt:"Audience member photographing the stage on her phone"},
-    {file:"DSCF0969.jpg", alt:"Woman in profile lit by blue neon in a doorway"},
-    {file:"DSCF1033.jpg", alt:"Two women talking near the bar under blue light"},
-    {file:"DSCF1132.jpg", alt:"Panelist in patterned shirt speaking animatedly with hand raised"},
-    {file:"DSCF1199.jpg", alt:"Woman reacting mid-conversation under string lights"}
+    {file:"london-book-presentation-speaker-in-red-dress-smiling.jpg", alt:"Speaker in red dress smiling, holding her book on stage"},
+    {file:"london-book-presentation-two-speakers-reading-from-book.jpg", alt:"Two speakers reading from the book together on stage"},
+    {file:"london-book-presentation-panelist-in-zebra-print-speaking.jpg", alt:"Panelist in zebra print speaking into a microphone"},
+    {file:"london-book-presentation-speaker-in-red-laughing-on-stool.jpg", alt:"Speaker in red laughing on a stool mid-panel"},
+    {file:"london-book-presentation-close-up-hands-taking-notes.jpg", alt:"Close up of hands taking notes with a phone and notebook"},
+    {file:"london-book-presentation-speaker-in-red-gesturing.jpg", alt:"Speaker in red gesturing while answering a question"},
+    {file:"london-book-presentation-audience-member-taking-notes-in-notebook.jpg", alt:"Audience member taking notes in a notebook during the panel"},
+    {file:"london-book-presentation-speaker-in-red-viewed-through-crowd.jpg", alt:"Speaker in red mid-conversation, viewed through the crowd"},
+    {file:"london-book-presentation-speaker-gesturing-in-red-stage-light.jpg", alt:"Speaker gesturing mid-answer, lit in red stage light"},
+    {file:"london-book-presentation-audience-member-photographing-stage-on-phone.jpg", alt:"Audience member photographing the stage on her phone"},
+    {file:"london-book-presentation-woman-in-profile-blue-neon.jpg", alt:"Woman in profile lit by blue neon in a doorway"},
+    {file:"london-book-presentation-two-women-talking-near-bar.jpg", alt:"Two women talking near the bar under blue light"},
+    {file:"london-book-presentation-panelist-in-patterned-shirt-speaking-animatedly.jpg", alt:"Panelist in patterned shirt speaking animatedly with hand raised"},
+    {file:"london-book-presentation-woman-reacting-under-string-lights.jpg", alt:"Woman reacting mid-conversation under string lights"}
   ]},
   { name: "Event II", category: "EVENTS", stripId: "filmstrip-2", photos: [
-    {file:"DSCF2431.jpg", alt:"Two audience members listening closely, one gesturing mid-thought"},
-    {file:"DSCF2482.jpg", alt:"Attendee smiling under a spotlight, lanyard around her neck"},
-    {file:"DSCF2527.jpg", alt:"Audience member filming the stage on his phone"},
-    {file:"DSCF2549.jpg", alt:"Woman laughing warmly while holding a drink"},
-    {file:"DSCF2579.jpg", alt:"Speaker addressing the room from behind a lectern, slide behind him"},
-    {file:"DSCF2600.jpg", alt:"Close up of hands writing notes in a pocket notebook"},
-    {file:"DSCF2613.jpg", alt:"Two audience members seated, listening attentively"},
-    {file:"DSCF2623.jpg", alt:"Printed protest materials and a book displayed on a table"},
-    {file:"DSCF2639.jpg", alt:"Man speaking mid-sentence, gesturing with a clenched hand"},
-    {file:"DSCF2747.jpg", alt:"Speaker gesturing toward a presentation slide on screen"},
-    {file:"DSCF2755.jpg", alt:"Candid moment backstage between two attendees"},
-    {file:"DSCF2770.jpg", alt:"Close portrait of a woman looking down, softly lit"},
-    {file:"DSCF2793.jpg", alt:"Woman smiling and looking off to the side, headset microphone visible"},
-    {file:"DSCF2815.jpg", alt:"Three attendees posing together, making peace signs"},
-    {file:"DSCF2825.jpg", alt:"Man in thought, hands clasped, listening intently"}
+    {file:"event-photography-two-audience-members-listening-closely.jpg", alt:"Two audience members listening closely, one gesturing mid-thought"},
+    {file:"event-photography-attendee-smiling-under-spotlight.jpg", alt:"Attendee smiling under a spotlight, lanyard around her neck"},
+    {file:"event-photography-audience-member-filming-stage-on-phone.jpg", alt:"Audience member filming the stage on his phone"},
+    {file:"event-photography-woman-laughing-holding-drink.jpg", alt:"Woman laughing warmly while holding a drink"},
+    {file:"event-photography-speaker-addressing-room-from-behind-lectern.jpg", alt:"Speaker addressing the room from behind a lectern, slide behind him"},
+    {file:"event-photography-close-up-hands-writing-notes.jpg", alt:"Close up of hands writing notes in a pocket notebook"},
+    {file:"event-photography-two-audience-members-seated-listening-attentively.jpg", alt:"Two audience members seated, listening attentively"},
+    {file:"event-photography-protest-materials-and-book-on-table.jpg", alt:"Printed protest materials and a book displayed on a table"},
+    {file:"event-photography-man-speaking-mid-sentence-gesturing.jpg", alt:"Man speaking mid-sentence, gesturing with a clenched hand"},
+    {file:"event-photography-speaker-gesturing-toward-presentation-slide.jpg", alt:"Speaker gesturing toward a presentation slide on screen"},
+    {file:"event-photography-candid-moment-backstage-between-two-attendees.jpg", alt:"Candid moment backstage between two attendees"},
+    {file:"event-photography-close-portrait-woman-looking-down.jpg", alt:"Close portrait of a woman looking down, softly lit"},
+    {file:"event-photography-woman-smiling-headset-microphone.jpg", alt:"Woman smiling and looking off to the side, headset microphone visible"},
+    {file:"event-photography-three-attendees-making-peace-signs.jpg", alt:"Three attendees posing together, making peace signs"},
+    {file:"event-photography-man-in-thought-hands-clasped.jpg", alt:"Man in thought, hands clasped, listening intently"}
   ]}
 ];
 
@@ -678,7 +681,6 @@ eventGroups.forEach((group) => {
       <div class="img-wrap"><img src="images/${p.file}" alt="${p.alt}" loading="lazy"></div>
       <div class="meta">
         <span class="mono fno-index">FR.${String(i+1).padStart(2,'0')}</span>
-        <span class="mono fnum">${p.file.replace('.jpg','')}</span>
       </div>
     `;
     strip.appendChild(frame);
@@ -712,7 +714,7 @@ function openLB(i){
   const p = allPhotos[i];
   lbImg.src = `images/${p.file}`;
   lbImg.alt = p.alt;
-  lbMeta.textContent = `FR.${String(i+1).padStart(2,'0')} — ${p.file.replace('.jpg','')} — ${p.category}`;
+  lbMeta.textContent = `FR.${String(i+1).padStart(2,'0')} — ${p.category}`;
   lightbox.classList.add('open');
 }
 function closeLB(){ lightbox.classList.remove('open'); }
