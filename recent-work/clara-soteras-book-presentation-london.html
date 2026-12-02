@@ -323,13 +323,14 @@
 
   /* ---------- FILM STRIP / CONTACT SHEET GALLERY ---------- */
   .filmstrip{
-    display:grid;
-    grid-template-columns:repeat(3, 1fr);
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
     gap:2px;
-    background:var(--sprocket);
   }
-  @media (max-width:980px){ .filmstrip{grid-template-columns:repeat(2,1fr);} }
-  @media (max-width:560px){ .filmstrip{grid-template-columns:1fr;} }
+  .filmstrip > .frame{flex:0 0 calc((100% - 4px) / 3);}
+  @media (max-width:980px){ .filmstrip > .frame{flex-basis:calc((100% - 2px) / 2);} }
+  @media (max-width:560px){ .filmstrip > .frame{flex-basis:100%;} }
 
   .frame{
     position:relative;
