@@ -457,6 +457,8 @@
     filter:grayscale(0.05) contrast(1.03);
     transition:transform 0.7s cubic-bezier(.2,.7,.2,1), filter 0.5s ease;
   }
+  .section-promo .preview-tile{flex-basis:clamp(260px, 30vw, 400px);aspect-ratio:3/2;}
+  @media (max-width:700px){ .section-promo .preview-tile{flex-basis:min(80vw, 320px);} }
   .preview-tile:hover img{transform:scale(1.05); filter:grayscale(0) contrast(1.08);}
 
   /* ---------- FILM STRIP / CONTACT SHEET GALLERY ---------- */
@@ -828,12 +830,28 @@
 <div aria-label="Street photography previews" class="preview-grid"><a class="preview-tile" href="street.html"><img alt="Street scene through a café window framed by leaves" decoding="async" loading="lazy" src="images/home/street-scene-through-a-caf-window-framed.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Top-down street scene with a person beside wrapped flowers" decoding="async" loading="lazy" src="images/home/top-down-street-scene-with-a-person.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Person reading a newspaper in warm café light" decoding="async" loading="lazy" src="images/home/person-reading-a-newspaper-in-warm-caf.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Street portrait of a flag seller in city sunlight" decoding="async" loading="lazy" src="images/home/street-portrait-of-a-flag-seller-in.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Neon-lit city corner at night in Japan" decoding="async" loading="lazy" src="images/home/neon-lit-city-corner-at-night-in.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Layered street reflections at dusk" decoding="async" loading="lazy" src="images/home/layered-street-reflections-at-dusk.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Rainy window with the words Take Away and a shadowed figure" decoding="async" loading="lazy" src="images/home/rainy-window-with-the-words-take-away.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Foggy city towers glowing at night" decoding="async" loading="lazy" src="images/home/foggy-city-towers-glowing-at-night.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Commuter seen through a red underground train door" decoding="async" loading="lazy" src="images/home/commuter-seen-through-a-red-underground-train.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Blurred passenger behind a misted transit window" decoding="async" loading="lazy" src="images/home/blurred-passenger-behind-a-misted-transit-window.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Rainy red phone box at night" decoding="async" loading="lazy" src="images/home/rainy-red-phone-box-at-night.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Blue bicycle in the foreground with a church spire beyond" decoding="async" loading="lazy" src="images/home/blue-bicycle-in-the-foreground-with-a.jpg" width="600" height="900"/></a></div>
 </div>
 </section>
+<section class="section section-promo" id="promo">
+<div class="section-head">
+<div>
+<div class="label mono">— Archive 03</div>
+<h2 class="display">Promo</h2>
+</div>
+<a class="view-all mono" href="/recent-work/liight-band-promo-shoot-nottingham.html">Liight band shoot — the story →</a>
+</div>
+<div class="preview-shell">
+<div aria-label="Promo gallery controls" class="preview-controls">
+<button aria-label="Scroll promo photographs left" class="preview-arrow preview-prev" type="button">←</button>
+<button aria-label="Scroll promo photographs right" class="preview-arrow preview-next" type="button">→</button>
+</div>
+<div aria-label="Promo photography previews" class="preview-grid"><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="Three silhouettes against a striped, lit corrugated wall" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-silhouettes-against-corrugated-wall.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="Liight standing in a car park, photographed through the railings" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-band-behind-car-park-railings.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="Two band members in the foreground framing the third under strip lights" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-band-framed-by-strip-lights.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="Portrait of the three band members under harsh overhead light" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-portrait-under-overhead-light.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="The band standing beneath a concrete overhang at night" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-band-beneath-concrete-overhang.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="The band lit warmly beneath a curved ceiling light" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-band-under-warm-ceiling-light.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="The band in a dark corner beneath a bright, curved ceiling" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-band-in-corner-under-curved-light.jpg" width="1600" height="1066"/></a></div>
+</div>
+</section>
 <section class="about" id="about">
 <div>
 <div class="label mono">— About</div>
 <h2 class="display">Nottingham based. Rarely home.</h2>
-<p>Irina Holliday is a documentary photographer working out of Nottingham, UK — and often well outside it. The work is candid by principle: no posing, no direction, just watching until the real moment shows up. That's as true on a street corner as it is in a packed conference room.</p>
-<p>Available for panel discussions, conferences, product launches, and editorial-style event coverage — and always happy to travel. Full galleries delivered fast, shot to be used, not just archived.</p>
+<p>Irina Holliday is a documentary photographer working out of Nottingham, UK — and often well outside it. At events and on the street the work is candid by principle: no posing, no direction, just watching until the real moment shows up. For band and promo shoots, it's the opposite job: building the frame around people who are there to be photographed.</p>
+<p>Available for panel discussions, conferences, product launches, editorial-style event coverage and band or promo shoots — and always happy to travel. Full galleries delivered fast, shot to be used, not just archived.</p>
 </div>
 <div class="contact-card">
 <div class="label mono">— Get in touch</div>
@@ -851,7 +869,7 @@
 </div>
 <div class="contact-row">
 <span class="k">Available for</span>
-<span>Events, editorial &amp; travel</span>
+<span>Events, promo, editorial &amp; travel</span>
 </div>
 </div>
 </section>
@@ -904,6 +922,7 @@
 <label class="mono" for="cf-type">Enquiry type</label>
 <select id="cf-type" name="enquiry_type" required="">
 <option>Event coverage</option>
+<option>Band / promo shoot</option>
 <option>Editorial / documentary</option>
 <option>Print or licensing</option>
 <option>Something else</option>
