@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://exposingtheordinary.com/images/og-image.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Two speakers reading from a report on stage, photographed candidly by Irina Holliday"/>
+<meta property="og:image:alt" content="Two speakers reading from a book on stage, photographed candidly by Irina Holliday"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -623,24 +623,24 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const eventGroups = [
   { name: "Field notes", category: "STREET", stripId: "filmstrip-street", photos: [
-    {file:"DSCF4566.jpg", alt:"Woman glimpsed through a rain-streaked bus window beside an emergency exit sign"},
-    {file:"DSCF5154.jpg", alt:"Rain-streaked red phone box window at night"},
-    {file:"DSCF5914.jpg", alt:"Rows of red lanterns strung between buildings against a blue sky"},
-    {file:"DSCF5952.jpg", alt:"Silhouetted commuter walking under a station's iron roof, backlit by sun"},
-    {file:"DSCF6267.jpg", alt:"Man seated behind a pub window reading Nicholson's Ale and Gin signage"},
-    {file:"DSCF6417.jpg", alt:"Man walking through a shaft of light inside a cathedral"},
-    {file:"DSCF6965.jpg", alt:"Girl in a pink dress surrounded by a flock of pigeons taking flight"},
-    {file:"DSCF7823.jpg", alt:"Man's reflection in a shop window with sun flares"},
-    {file:"DSCF8258.jpg", alt:"Man in a wide sun hat seen from behind on a city street"},
-    {file:"DSCF8682.jpg", alt:"Market vendor with white cap and beard beside crates of tomatoes, reflected in glass"},
-    {file:"DSCF8725.jpg", alt:"Brick railway arches receding into the distance with a lone figure walking"},
-    {file:"DSCF9476.jpg", alt:"Delivery cyclist checking his phone, framed through a blurred bike lock"},
-    {file:"DSCF9488.jpg", alt:"Two men walking beneath a red no-entry sign near a red brick building"},
-    {file:"DSCF9512.jpg", alt:"Close-up of a bicycle with a church spire and reflection in the background"},
-    {file:"DSCF9521.jpg", alt:"Silhouetted figure sitting before a domed council house building"},
-    {file:"DSCF0168.jpg", alt:"Face glimpsed through rain-speckled glass and houseplant leaves"},
-    {file:"DSCF0176.jpg", alt:"Aerial view of a man walking with his reflection below"},
-    {file:"DSCF0446.jpg", alt:"Warehouse facade reading Waterways, shot through a wire fence"}
+    {file:"street-photography-woman-through-rain-streaked-bus-window.jpg", alt:"Woman glimpsed through a rain-streaked bus window beside an emergency exit sign"},
+    {file:"street-photography-rain-streaked-red-phone-box-window.jpg", alt:"Rain-streaked red phone box window at night"},
+    {file:"street-photography-red-lanterns-strung-between-buildings.jpg", alt:"Rows of red lanterns strung between buildings against a blue sky"},
+    {file:"street-photography-silhouetted-commuter-under-station-roof.jpg", alt:"Silhouetted commuter walking under a station's iron roof, backlit by sun"},
+    {file:"street-photography-man-seated-behind-pub-window.jpg", alt:"Man seated behind a pub window reading Nicholson's Ale and Gin signage"},
+    {file:"street-photography-man-in-shaft-of-light-cathedral.jpg", alt:"Man walking through a shaft of light inside a cathedral"},
+    {file:"street-photography-girl-in-pink-dress-with-pigeons.jpg", alt:"Girl in a pink dress surrounded by a flock of pigeons taking flight"},
+    {file:"street-photography-mans-reflection-in-shop-window.jpg", alt:"Man's reflection in a shop window with sun flares"},
+    {file:"street-photography-man-in-wide-sun-hat.jpg", alt:"Man in a wide sun hat seen from behind on a city street"},
+    {file:"street-photography-market-vendor-with-white-cap.jpg", alt:"Market vendor with white cap and beard beside crates of tomatoes, reflected in glass"},
+    {file:"street-photography-brick-railway-arches-receding-into-distance.jpg", alt:"Brick railway arches receding into the distance with a lone figure walking"},
+    {file:"street-photography-delivery-cyclist-checking-phone.jpg", alt:"Delivery cyclist checking his phone, framed through a blurred bike lock"},
+    {file:"street-photography-two-men-beneath-red-no-entry-sign.jpg", alt:"Two men walking beneath a red no-entry sign near a red brick building"},
+    {file:"street-photography-close-up-bicycle-with-church-spire.jpg", alt:"Close-up of a bicycle with a church spire and reflection in the background"},
+    {file:"street-photography-silhouetted-figure-before-council-house.jpg", alt:"Silhouetted figure sitting before a domed council house building"},
+    {file:"street-photography-face-glimpsed-through-rain-speckled-glass.jpg", alt:"Face glimpsed through rain-speckled glass and houseplant leaves"},
+    {file:"street-photography-aerial-view-man-walking-with-reflection.jpg", alt:"Aerial view of a man walking with his reflection below"},
+    {file:"street-photography-warehouse-facade-reading-waterways.jpg", alt:"Warehouse facade reading Waterways, shot through a wire fence"}
   ]}
 ];
 
@@ -660,7 +660,6 @@ eventGroups.forEach((group) => {
       <div class="img-wrap"><img src="images/${p.file}" alt="${p.alt}" loading="lazy"></div>
       <div class="meta">
         <span class="mono fno-index">FR.${String(i+1).padStart(2,'0')}</span>
-        <span class="mono fnum">${p.file.replace('.jpg','')}</span>
       </div>
     `;
     strip.appendChild(frame);
@@ -694,7 +693,7 @@ function openLB(i){
   const p = allPhotos[i];
   lbImg.src = `images/${p.file}`;
   lbImg.alt = p.alt;
-  lbMeta.textContent = `FR.${String(i+1).padStart(2,'0')} — ${p.file.replace('.jpg','')} — ${p.category}`;
+  lbMeta.textContent = `FR.${String(i+1).padStart(2,'0')} — ${p.category}`;
   lightbox.classList.add('open');
 }
 function closeLB(){ lightbox.classList.remove('open'); }
