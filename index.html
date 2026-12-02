@@ -945,6 +945,22 @@
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
+// line the hero reviews up with the top of the heading on wide screens
+(function(){
+  const wrap=document.querySelector('.hero-wrap'), rev=document.querySelector('.hero-reviews'), head=document.querySelector('.hero-eyebrow');
+  if(!wrap||!rev||!head) return;
+  const place=()=>{
+    if(window.innerWidth>=1200){
+      rev.style.top=(head.getBoundingClientRect().top-wrap.getBoundingClientRect().top)+'px';
+      rev.style.bottom='auto';
+    } else { rev.style.top=''; rev.style.bottom=''; }
+  };
+  place();
+  window.addEventListener('resize',place);
+  window.addEventListener('load',place);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(place);
+})();
+
 // horizontal preview rails
 document.querySelectorAll('.preview-shell').forEach((shell)=>{
   const rail = shell.querySelector('.preview-grid');
