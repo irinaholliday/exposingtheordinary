@@ -267,6 +267,23 @@
     margin-top:18px;
   }
 
+  /* ---------- HERO REVIEWS ---------- */
+  .hero-wrap{position:relative;}
+  .hero-reviews{display:grid;grid-template-columns:1fr;gap:2px;padding:2px 0 0;background:var(--line);}
+  .rev-card{margin:0;padding:30px 5vw;background:#0b0b0d;}
+  .rev-stars{color:var(--red);letter-spacing:0.2em;font-size:14px;margin-bottom:10px;}
+  .rev-card blockquote{margin:0;}
+  .rev-card blockquote p{font-family:'Newsreader', serif;font-style:italic;font-size:19px;line-height:1.4;color:#fff;}
+  .rev-card figcaption{margin-top:14px;font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-dim);}
+  .rev-card figcaption a{color:inherit;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px;}
+  .rev-card figcaption a:hover{color:#fff;}
+  @media (min-width:700px) and (max-width:1199px){ .hero-reviews{grid-template-columns:1fr 1fr;} }
+  @media (min-width:1200px){
+    .hero-reviews{position:absolute;right:5vw;bottom:64px;z-index:3;width:min(350px,27vw);gap:12px;padding:0;background:none;}
+    .rev-card{padding:22px 24px;background:rgba(11,11,13,0.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.14);}
+    .rev-card blockquote p{font-size:17px;}
+  }
+
   /* ---------- INTRO STRIP ---------- */
   .intro{
     padding:100px 5vw;
@@ -742,8 +759,12 @@
 <span aria-hidden="true" class="nav-dot"></span>
 </nav>
 </header>
+<div class="hero-wrap">
 <section class="hero">
-<img alt="A woman and young girl walking hand in hand through a shaft of light in a covered market" src="images/home/a-woman-and-young-girl-walking-hand.jpg" width="800" height="1200" fetchpriority="high"/>
+<picture>
+<source media="(min-aspect-ratio: 1/1)" srcset="images/home/a-woman-and-young-girl-walking-hand-wide.jpg" width="1365" height="768"/>
+<img alt="A woman and young girl walking hand in hand through a shaft of light in a covered market" src="images/home/a-woman-and-young-girl-walking-hand.jpg" width="1365" height="2048" fetchpriority="high"/>
+</picture>
 <div class="hero-content">
 <h1 class="hero-eyebrow mono">Candid event &amp; street photographer — Nottingham &amp; beyond</h1>
 <p class="display hero-title">Exposing<br/>The Ordinary</p>
@@ -754,6 +775,18 @@
 </div>
 </div>
 </section>
+<aside class="hero-reviews" aria-label="What clients say">
+<figure class="rev-card">
+<div class="rev-stars" aria-label="Five star Google review">★★★★★</div>
+<blockquote><p>“She’s the best photographer we have ever worked with. Passionate, talented, involved and creative.”</p></blockquote>
+<figcaption class="mono">Nick Horton, Liight · <a href="/recent-work/liight-band-promo-shoot-nottingham.html">Google review</a></figcaption>
+</figure>
+<figure class="rev-card">
+<blockquote><p>“Easily some of the best event photography I’ve seen.”</p></blockquote>
+<figcaption class="mono">Chris Green · <a href="/recent-work/seofomo-london-trapeze-bar.html">SEOFOMO meetup</a></figcaption>
+</figure>
+</aside>
+</div>
 <section class="intro">
 <div>
 <div class="label mono">— Approach</div>
