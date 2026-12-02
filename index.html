@@ -255,7 +255,7 @@
     display:inline-block;
   }
   .hero .hero-title{
-    font-size:clamp(48px, 11vw, 148px);
+    font-size:clamp(48px, min(11vw, 16vh), 148px);
     color:#fff;
   }
   .hero p.sub{
@@ -266,6 +266,59 @@
     max-width:34ch;
     margin-top:18px;
   }
+
+  /* ---------- HERO QUOTES & PRESS ---------- */
+  .hero{height:auto;min-height:max(100svh,560px);display:flex;flex-direction:column;}
+  .hero .hero-content{position:relative;flex:1;display:flex;flex-direction:column;padding-top:clamp(112px,14vh,150px);}
+  .hero .hero-content > *{flex:0 0 auto;}
+  .hero .hero-content > .hero-top{margin-bottom:auto;padding-bottom:28px;}
+  .hero-quotes{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 5vw;text-align:center;}
+  .hero-quotes li{display:flex;flex-direction:column;align-items:center;gap:10px;}
+  .hero-quotes q{font-family:'Newsreader', serif;font-style:italic;font-size:clamp(17px,1.45vw,22px);line-height:1.3;color:#F3EEE4;text-shadow:0 1px 12px rgba(0,0,0,0.7);max-width:24ch;quotes:"“" "”";}
+  .hero-quotes .qa,.hero-star figcaption{font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-dim);}
+  .hero-star{margin:0;display:flex;flex-direction:column;gap:10px;}
+  .hero-star .qs{color:var(--red);letter-spacing:0.22em;font-size:17px;}
+  .hero-star blockquote{margin:0;}
+  .hero-star p{font-size:clamp(28px,3vw,50px);line-height:1;color:#F3EEE4;text-shadow:0 1px 14px rgba(0,0,0,0.7);max-width:17ch;}
+  .hero-press{margin-top:30px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 0;}
+  .hero-press span{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-dim);margin-right:16px;}
+  .hero-press a{font-family:'Bebas Neue', sans-serif;font-size:clamp(24px,2vw,30px);letter-spacing:0.04em;color:#F3EEE4;text-decoration:none;border-bottom:1px solid transparent;transition:color .2s ease,border-color .2s ease;line-height:1.1;}
+  .hero-press a:hover{color:#fff;border-bottom-color:var(--red);}
+  .hero-press i{font-style:normal;color:var(--red);margin:0 12px;font-size:20px;}
+  @media (min-width:1100px){
+    .hero-star{position:absolute;right:5vw;bottom:clamp(120px,15vh,170px);align-items:flex-end;text-align:right;}
+  }
+  @media (min-width:901px) and (max-height:780px){
+    .hero .hero-content{padding-bottom:36px;padding-top:108px;}
+    .hero-star{bottom:96px !important;}
+    .hero .hero-cta{margin-top:24px;}
+    .hero p.sub{margin-top:12px;}
+  }
+  @media (max-width:1099px){
+    .hero-star{align-items:center;text-align:center;margin-bottom:22px;}
+  }
+  @media (max-width:700px){
+    .hero-quotes{display:none;}
+    .hero .hero-content{padding-top:104px;}
+    .hero-star{margin-bottom:0;}
+    .hero-star p{font-size:clamp(24px,7vw,30px);}
+    .hero-press{margin-top:22px;}
+    .hero-press span{flex-basis:100%;margin:0 0 4px;font-size:10px;}
+    .hero-press a{font-size:22px;}
+    .hero-press i{margin:0 9px;}
+  }
+
+  /* ---------- KIND WORDS ---------- */
+  .kind-words .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;background:var(--line);border:1px solid var(--line);}
+  .kind-words figure{margin:0;padding:44px 40px;background:var(--bg-card);display:flex;flex-direction:column;}
+  .kind-words .stars{color:var(--red);letter-spacing:0.2em;font-size:16px;margin-bottom:18px;}
+  .kind-words blockquote{margin:0;flex:1;}
+  .kind-words blockquote p{font-family:'Newsreader', serif;font-style:italic;font-size:clamp(20px,2vw,26px);line-height:1.4;color:var(--ink);}
+  .kind-words figcaption{margin-top:28px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);}
+  .kind-words figcaption span{display:block;color:var(--ink-dim);margin-top:6px;}
+  .kind-words figcaption a{display:inline-block;margin-top:14px;color:var(--ink-dim);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:3px;}
+  .kind-words figcaption a:hover{color:var(--ink);}
+  @media (max-width:700px){ .kind-words figure{padding:32px 24px;} }
 
   /* ---------- INTRO STRIP ---------- */
   .intro{
@@ -440,6 +493,8 @@
     filter:grayscale(0.05) contrast(1.03);
     transition:transform 0.7s cubic-bezier(.2,.7,.2,1), filter 0.5s ease;
   }
+  .section-promo .preview-tile{flex-basis:clamp(260px, 30vw, 400px);aspect-ratio:3/2;}
+  @media (max-width:700px){ .section-promo .preview-tile{flex-basis:min(80vw, 320px);} }
   .preview-tile:hover img{transform:scale(1.05); filter:grayscale(0) contrast(1.08);}
 
   /* ---------- FILM STRIP / CONTACT SHEET GALLERY ---------- */
@@ -743,8 +798,19 @@
 </nav>
 </header>
 <section class="hero">
-<img alt="A woman and young girl walking hand in hand through a shaft of light in a covered market" src="images/home/a-woman-and-young-girl-walking-hand.jpg" width="800" height="1200" fetchpriority="high"/>
+<picture>
+<source media="(min-aspect-ratio: 1/1)" srcset="images/home/a-woman-and-young-girl-walking-hand-wide.jpg" width="2400" height="1350"/>
+<img alt="A woman and young girl walking hand in hand through a shaft of light in a covered market" src="images/home/a-woman-and-young-girl-walking-hand.jpg" width="1200" height="1800" fetchpriority="high"/>
+</picture>
 <div class="hero-content">
+<div class="hero-top">
+<figure class="hero-star"><span class="qs" aria-label="Five star Google review">★★★★★</span><blockquote><p class="display">“The best photographer we have ever worked with”</p></blockquote><figcaption class="mono">Nick Horton · Liight</figcaption></figure>
+<ul class="hero-quotes" aria-label="What people say">
+<li><q>Easily some of the best event photography I’ve seen</q><span class="qa mono">Chris Green · SEO panelist</span></li>
+<li><q>You captured wonderful feelings</q><span class="qa mono">Clara Soteras · Author</span></li>
+<li><q>These are amazing!</q><span class="qa mono">Aleyda Solis · SEOFOMO</span></li>
+</ul>
+</div>
 <h1 class="hero-eyebrow mono">Candid event &amp; street photographer — Nottingham &amp; beyond</h1>
 <p class="display hero-title">Exposing<br/>The Ordinary</p>
 <p class="sub">Irina Holliday shoots the moment between the poses — candid stories and unguarded feelings, whether that's a stranger on the street or the room at your event.</p>
@@ -752,6 +818,7 @@
 <a class="btn btn-primary mono" href="#events">See the work</a>
 <a class="btn btn-ghost mono" href="#contact">Get in touch</a>
 </div>
+<p class="hero-press"><span class="mono">As featured in</span><a href="https://fujilove.com/fujilove-magazine-january-2026/" rel="noopener">Fujilove</a><i aria-hidden="true">·</i><a href="https://leftlion.co.uk/features/?tag=magazine" rel="noopener">LeftLion</a><i aria-hidden="true">·</i><a href="https://www.instagram.com/visitnotts/" rel="noopener">Visit Notts</a></p>
 </div>
 </section>
 <section class="intro">
@@ -769,14 +836,14 @@
 <div class="label mono">— Archive 01</div>
 <h2 class="display">Events</h2>
 </div>
-<a class="view-all mono" href="events.html">View full gallery — 29 frames →</a>
+<a class="view-all mono" href="events.html">View full gallery — 41 frames →</a>
 </div>
 <div class="preview-shell">
 <div aria-label="Events gallery controls" class="preview-controls">
 <button aria-label="Scroll events left" class="preview-arrow preview-prev" type="button">←</button>
 <button aria-label="Scroll events right" class="preview-arrow preview-next" type="button">→</button>
 </div>
-<div aria-label="Events previews" class="preview-grid"><a class="preview-tile" href="events.html"><img alt="Woman seated in blue and red light looking at her phone" decoding="async" loading="lazy" src="images/home/woman-seated-in-blue-and-red-light.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Audience members writing notes during an event" decoding="async" loading="lazy" src="images/home/audience-members-writing-notes-during-an-event.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Woman in a red dress speaking into a microphone" decoding="async" loading="lazy" src="images/home/woman-in-a-red-dress-speaking-into.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Audience member photographing the event on her phone" decoding="async" loading="lazy" src="images/home/audience-member-photographing-the-event-on-her.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Panel speaker gesturing while holding a microphone" decoding="async" loading="lazy" src="images/home/panel-speaker-gesturing-while-holding-a-microphone.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Woman speaking among guests beneath colourful lights" decoding="async" loading="lazy" src="images/home/woman-speaking-among-guests-beneath-colourful-lights.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Man listening thoughtfully with his hands clasped" decoding="async" loading="lazy" src="images/home/man-listening-thoughtfully-with-his-hands-clasped.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Blonde woman looking down during a discussion" decoding="async" loading="lazy" src="images/home/blonde-woman-looking-down-during-a-discussion.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Smiling event attendee with bright red hair" decoding="async" loading="lazy" src="images/home/smiling-event-attendee-with-bright-red-hair.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Man gesturing while speaking during a seated discussion" decoding="async" loading="lazy" src="images/home/man-gesturing-while-speaking-during-a-seated.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Smiling panel speaker wearing a headset microphone" decoding="async" loading="lazy" src="images/home/smiling-panel-speaker-wearing-a-headset-microphone.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Three event participants smiling and posing together" decoding="async" loading="lazy" src="images/home/three-event-participants-smiling-and-posing-together.jpg" width="600" height="400"/></a></div>
+<div aria-label="Events previews" class="preview-grid"><a class="preview-tile" href="events.html"><img alt="Packed room of guests watching the talks" decoding="async" loading="lazy" src="images/london-seofomo-packed-room-watching-talks.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="events.html"><img alt="Two panelists laughing together on a sofa on stage" decoding="async" loading="lazy" src="images/london-seofomo-two-panelists-laughing-on-sofa.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="events.html"><img alt="Two friends hugging at a table in front of a rose-pattern projection" decoding="async" loading="lazy" src="images/london-seofomo-friends-hugging-by-rose-projection.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="events.html"><img alt="Guest in glasses laughing, framed by coloured lights" decoding="async" loading="lazy" src="images/london-seofomo-guest-in-glasses-laughing-among-lights.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="events.html"><img alt="Woman seated in blue and red light looking at her phone" decoding="async" loading="lazy" src="images/home/woman-seated-in-blue-and-red-light.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Audience members writing notes during an event" decoding="async" loading="lazy" src="images/home/audience-members-writing-notes-during-an-event.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Woman in a red dress speaking into a microphone" decoding="async" loading="lazy" src="images/home/woman-in-a-red-dress-speaking-into.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Audience member photographing the event on her phone" decoding="async" loading="lazy" src="images/home/audience-member-photographing-the-event-on-her.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Panel speaker gesturing while holding a microphone" decoding="async" loading="lazy" src="images/home/panel-speaker-gesturing-while-holding-a-microphone.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Woman speaking among guests beneath colourful lights" decoding="async" loading="lazy" src="images/home/woman-speaking-among-guests-beneath-colourful-lights.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Man listening thoughtfully with his hands clasped" decoding="async" loading="lazy" src="images/home/man-listening-thoughtfully-with-his-hands-clasped.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Blonde woman looking down during a discussion" decoding="async" loading="lazy" src="images/home/blonde-woman-looking-down-during-a-discussion.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Smiling event attendee with bright red hair" decoding="async" loading="lazy" src="images/home/smiling-event-attendee-with-bright-red-hair.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Man gesturing while speaking during a seated discussion" decoding="async" loading="lazy" src="images/home/man-gesturing-while-speaking-during-a-seated.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Smiling panel speaker wearing a headset microphone" decoding="async" loading="lazy" src="images/home/smiling-panel-speaker-wearing-a-headset-microphone.jpg" width="800" height="1200"/></a><a class="preview-tile" href="events.html"><img alt="Three event participants smiling and posing together" decoding="async" loading="lazy" src="images/home/three-event-participants-smiling-and-posing-together.jpg" width="600" height="400"/></a></div>
 </div>
 </section>
 <section class="section" id="street">
@@ -795,12 +862,47 @@
 <div aria-label="Street photography previews" class="preview-grid"><a class="preview-tile" href="street.html"><img alt="Street scene through a café window framed by leaves" decoding="async" loading="lazy" src="images/home/street-scene-through-a-caf-window-framed.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Top-down street scene with a person beside wrapped flowers" decoding="async" loading="lazy" src="images/home/top-down-street-scene-with-a-person.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Person reading a newspaper in warm café light" decoding="async" loading="lazy" src="images/home/person-reading-a-newspaper-in-warm-caf.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Street portrait of a flag seller in city sunlight" decoding="async" loading="lazy" src="images/home/street-portrait-of-a-flag-seller-in.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Neon-lit city corner at night in Japan" decoding="async" loading="lazy" src="images/home/neon-lit-city-corner-at-night-in.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Layered street reflections at dusk" decoding="async" loading="lazy" src="images/home/layered-street-reflections-at-dusk.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Rainy window with the words Take Away and a shadowed figure" decoding="async" loading="lazy" src="images/home/rainy-window-with-the-words-take-away.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Foggy city towers glowing at night" decoding="async" loading="lazy" src="images/home/foggy-city-towers-glowing-at-night.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Commuter seen through a red underground train door" decoding="async" loading="lazy" src="images/home/commuter-seen-through-a-red-underground-train.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Blurred passenger behind a misted transit window" decoding="async" loading="lazy" src="images/home/blurred-passenger-behind-a-misted-transit-window.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Rainy red phone box at night" decoding="async" loading="lazy" src="images/home/rainy-red-phone-box-at-night.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Blue bicycle in the foreground with a church spire beyond" decoding="async" loading="lazy" src="images/home/blue-bicycle-in-the-foreground-with-a.jpg" width="600" height="900"/></a></div>
 </div>
 </section>
+<section class="section section-promo" id="promo">
+<div class="section-head">
+<div>
+<div class="label mono">— Archive 03</div>
+<h2 class="display">Promo</h2>
+</div>
+<a class="view-all mono" href="/recent-work/liight-band-promo-shoot-nottingham.html">Liight band shoot — the story →</a>
+</div>
+<div class="preview-shell">
+<div aria-label="Promo gallery controls" class="preview-controls">
+<button aria-label="Scroll promo photographs left" class="preview-arrow preview-prev" type="button">←</button>
+<button aria-label="Scroll promo photographs right" class="preview-arrow preview-next" type="button">→</button>
+</div>
+<div aria-label="Promo photography previews" class="preview-grid"><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="Three silhouettes against a striped, lit corrugated wall" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-silhouettes-against-corrugated-wall.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="Liight standing in a car park, photographed through the railings" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-band-behind-car-park-railings.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="Two band members in the foreground framing the third under strip lights" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-band-framed-by-strip-lights.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="Portrait of the three band members under harsh overhead light" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-portrait-under-overhead-light.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="The band standing beneath a concrete overhang at night" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-band-beneath-concrete-overhang.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="The band lit warmly beneath a curved ceiling light" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-band-under-warm-ceiling-light.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="The band in a dark corner beneath a bright, curved ceiling" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-band-in-corner-under-curved-light.jpg" width="1600" height="1066"/></a></div>
+</div>
+</section>
+<section class="section kind-words" id="reviews">
+<div class="section-head">
+<div>
+<div class="label mono">— Kind words</div>
+<h2 class="display">In their words</h2>
+</div>
+</div>
+<div class="quotes">
+<figure>
+<div class="stars" aria-label="Five star Google review">★★★★★</div>
+<blockquote><p>“She’s the best photographer we have ever worked with. Passionate, talented, involved and creative. … The end products turned out perfect, and exactly what we envisioned.”</p></blockquote>
+<figcaption class="mono">Nick Horton<span>Liight · band promo shoot</span><a href="https://maps.google.com/?cid=15067165605321708136">Read it on Google →</a></figcaption>
+</figure>
+<figure>
+<blockquote><p>“Easily some of the best event photography I’ve seen.”</p></blockquote>
+<figcaption class="mono">Chris Green<span>Panelist · London Holiday SEO Meetup</span><a href="/recent-work/seofomo-london-trapeze-bar.html">See the event →</a></figcaption>
+</figure>
+</div>
+</section>
 <section class="about" id="about">
 <div>
 <div class="label mono">— About</div>
 <h2 class="display">Nottingham based. Rarely home.</h2>
-<p>Irina Holliday is a documentary photographer working out of Nottingham, UK — and often well outside it. The work is candid by principle: no posing, no direction, just watching until the real moment shows up. That's as true on a street corner as it is in a packed conference room.</p>
-<p>Available for panel discussions, conferences, product launches, and editorial-style event coverage — and always happy to travel. Full galleries delivered fast, shot to be used, not just archived.</p>
+<p>Irina Holliday is a documentary photographer working out of Nottingham, UK — and often well outside it. At events and on the street the work is candid by principle: no posing, no direction, just watching until the real moment shows up. For band and promo shoots, it's the opposite job: building the frame around people who are there to be photographed.</p>
+<p>Available for panel discussions, conferences, product launches, editorial-style event coverage and band or promo shoots — and always happy to travel. Full galleries delivered fast, shot to be used, not just archived.</p>
 </div>
 <div class="contact-card">
 <div class="label mono">— Get in touch</div>
@@ -818,7 +920,7 @@
 </div>
 <div class="contact-row">
 <span class="k">Available for</span>
-<span>Events, editorial &amp; travel</span>
+<span>Events, promo, editorial &amp; travel</span>
 </div>
 </div>
 </section>
@@ -871,6 +973,7 @@
 <label class="mono" for="cf-type">Enquiry type</label>
 <select id="cf-type" name="enquiry_type" required="">
 <option>Event coverage</option>
+<option>Band / promo shoot</option>
 <option>Editorial / documentary</option>
 <option>Print or licensing</option>
 <option>Something else</option>
