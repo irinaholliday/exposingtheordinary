@@ -562,13 +562,17 @@
   @media (max-width:640px){ .nav-long{display:none;} }
   .crumb{color:var(--ink-dim);text-decoration:none;display:inline-block;margin-bottom:16px;}
   .crumb:hover{color:var(--ink);}
-  .piece-head{padding:150px 5vw 70px;display:grid;grid-template-columns:1.15fr 0.85fr;gap:60px;align-items:end;border-bottom:1px solid var(--line);}
-  @media (max-width:900px){ .piece-head{grid-template-columns:1fr;gap:36px;padding-top:130px;} }
+  .piece-head{position:relative;height:100svh;min-height:600px;overflow:hidden;border-bottom:1px solid var(--line);}
+  .piece-head picture, .piece-head picture img{position:absolute;inset:0;width:100%;height:100%;}
+  .piece-head picture img{object-fit:cover;object-position:50% 20%;filter:grayscale(0.1) contrast(1.05);}
+  .piece-head::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(11,11,13,0.25) 0%, rgba(11,11,13,0.2) 40%, rgba(11,11,13,0.75) 72%, rgba(11,11,13,0.97) 100%);}
+  .piece-head .hero-content{position:absolute;left:0;right:0;bottom:0;padding:0 5vw 64px;z-index:2;text-shadow:0 1px 14px rgba(0,0,0,0.55);}
+  .piece-head .crumb{color:#d8d4cc;}
   .piece-head .label{color:var(--red);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
   .piece-head .label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block;}
-  .piece-head h1{font-size:clamp(44px,7vw,104px);}
-  .piece-head .stand{font-style:italic;font-size:clamp(18px,2vw,23px);color:var(--ink-dim);max-width:38ch;margin-top:22px;}
-  .piece-head figure img{width:100%;height:auto;display:block;aspect-ratio:2/3;object-fit:cover;}
+  .piece-head h1{font-size:clamp(44px,7vw,104px);color:#fff;max-width:14ch;}
+  .piece-head .stand{font-style:italic;font-size:clamp(18px,2vw,23px);color:#d8d4cc;max-width:42ch;margin-top:22px;}
+  @media (max-width:640px){ .piece-head .hero-content{padding-bottom:44px;} }
   .piece-body{padding:90px 5vw;display:grid;grid-template-columns:0.8fr 1.2fr;gap:70px;border-bottom:1px solid var(--line);}
   @media (max-width:900px){ .piece-body{grid-template-columns:1fr;gap:44px;padding:64px 5vw;} }
   .facts{list-style:none;border-top:1px solid var(--line);}
@@ -712,15 +716,16 @@
 
 <main>
 <section class="piece-head">
-  <div>
+  <picture>
+    <source media="(min-aspect-ratio: 1/1)" srcset="/images/london-book-presentation-clara-soteras-laughing-on-stage-wide.jpg" width="2400" height="1350">
+    <img src="/images/london-book-presentation-speaker-in-red-laughing-on-stool.jpg" alt="Clara Soteras laughing on stage at the presentation of her book" width="1067" height="1600" fetchpriority="high">
+  </picture>
+  <div class="hero-content">
     <a href="/recent-work.html" class="crumb mono">← Recent work</a>
     <div class="label mono">Book presentation · London · June 2026</div>
     <h1 class="display">Clara Soteras: SEO Playbook for News Publishers</h1>
     <p class="stand">An evening of talks at Trapeze Bar to present Clara's new book, and the first event I ever photographed.</p>
   </div>
-  <figure>
-    <img src="/images/london-book-presentation-speaker-in-red-laughing-on-stool.jpg" alt="Speaker in red laughing on a stool mid-panel" width="1067" height="1600" fetchpriority="high">
-  </figure>
 </section>
 
 <section class="piece-body">
