@@ -267,22 +267,24 @@
     margin-top:18px;
   }
 
-  /* ---------- HERO REVIEWS ---------- */
-  .hero-wrap{position:relative;}
-  .hero-reviews{display:grid;grid-template-columns:1fr;gap:2px;padding:2px 0 0;background:var(--line);}
-  .rev-card{margin:0;padding:30px 5vw;background:#0b0b0d;}
-  .rev-stars{color:var(--red);letter-spacing:0.2em;font-size:14px;margin-bottom:10px;}
-  .rev-card blockquote{margin:0;}
-  .rev-card blockquote p{font-family:'Newsreader', serif;font-style:italic;font-size:19px;line-height:1.4;color:#fff;}
-  .rev-card figcaption{margin-top:14px;font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-dim);}
-  .rev-card figcaption a{color:inherit;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px;}
-  .rev-card figcaption a:hover{color:#fff;}
-  @media (min-width:700px) and (max-width:1199px){ .hero-reviews{grid-template-columns:1fr 1fr;} }
-  @media (min-width:1200px){
-    .hero-reviews{position:absolute;right:5vw;bottom:max(140px, 16vh);z-index:3;width:min(350px,27vw);gap:12px;padding:0;background:none;}
-    .rev-card{padding:22px 24px;background:rgba(11,11,13,0.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.14);}
-    .rev-card blockquote p{font-size:17px;}
-  }
+  /* ---------- HERO PROOF LINE ---------- */
+  .hero-proof{margin-top:26px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;max-width:62ch;}
+  .hero-proof .stars{color:var(--red);letter-spacing:0.18em;font-size:13px;}
+  .hero-proof q{font-family:'Newsreader', serif;font-style:italic;font-size:17px;color:#fff;quotes:"“" "”";}
+  .hero-proof a{font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-dim);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px;}
+  .hero-proof a:hover{color:#fff;}
+
+  /* ---------- KIND WORDS ---------- */
+  .kind-words .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;background:var(--line);border:1px solid var(--line);}
+  .kind-words figure{margin:0;padding:44px 40px;background:var(--bg-card);display:flex;flex-direction:column;}
+  .kind-words .stars{color:var(--red);letter-spacing:0.2em;font-size:16px;margin-bottom:18px;}
+  .kind-words blockquote{margin:0;flex:1;}
+  .kind-words blockquote p{font-family:'Newsreader', serif;font-style:italic;font-size:clamp(20px,2vw,26px);line-height:1.4;color:var(--ink);}
+  .kind-words figcaption{margin-top:28px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);}
+  .kind-words figcaption span{display:block;color:var(--ink-dim);margin-top:6px;}
+  .kind-words figcaption a{display:inline-block;margin-top:14px;color:var(--ink-dim);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:3px;}
+  .kind-words figcaption a:hover{color:var(--ink);}
+  @media (max-width:700px){ .kind-words figure{padding:32px 24px;} }
 
   /* ---------- INTRO STRIP ---------- */
   .intro{
@@ -761,7 +763,6 @@
 <span aria-hidden="true" class="nav-dot"></span>
 </nav>
 </header>
-<div class="hero-wrap">
 <section class="hero">
 <picture>
 <source media="(min-aspect-ratio: 1/1)" srcset="images/home/a-woman-and-young-girl-walking-hand-wide.jpg" width="2400" height="1350"/>
@@ -775,20 +776,9 @@
 <a class="btn btn-primary mono" href="#events">See the work</a>
 <a class="btn btn-ghost mono" href="#contact">Get in touch</a>
 </div>
+<p class="hero-proof"><span class="stars" aria-label="Five star Google review">★★★★★</span><q>She’s the best photographer we have ever worked with.</q><a class="mono" href="#reviews">Nick Horton, Liight</a></p>
 </div>
 </section>
-<aside class="hero-reviews" aria-label="What clients say">
-<figure class="rev-card">
-<div class="rev-stars" aria-label="Five star Google review">★★★★★</div>
-<blockquote><p>“She’s the best photographer we have ever worked with. Passionate, talented, involved and creative.”</p></blockquote>
-<figcaption class="mono">Nick Horton, Liight · <a href="/recent-work/liight-band-promo-shoot-nottingham.html">Google review</a></figcaption>
-</figure>
-<figure class="rev-card">
-<blockquote><p>“Easily some of the best event photography I’ve seen.”</p></blockquote>
-<figcaption class="mono">Chris Green · <a href="/recent-work/seofomo-london-trapeze-bar.html">SEOFOMO meetup</a></figcaption>
-</figure>
-</aside>
-</div>
 <section class="intro">
 <div>
 <div class="label mono">— Approach</div>
@@ -844,6 +834,25 @@
 <button aria-label="Scroll promo photographs right" class="preview-arrow preview-next" type="button">→</button>
 </div>
 <div aria-label="Promo photography previews" class="preview-grid"><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="Three silhouettes against a striped, lit corrugated wall" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-silhouettes-against-corrugated-wall.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="Liight standing in a car park, photographed through the railings" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-band-behind-car-park-railings.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="Two band members in the foreground framing the third under strip lights" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-band-framed-by-strip-lights.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="Portrait of the three band members under harsh overhead light" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-portrait-under-overhead-light.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="The band standing beneath a concrete overhang at night" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-band-beneath-concrete-overhang.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="The band lit warmly beneath a curved ceiling light" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-band-under-warm-ceiling-light.jpg" width="1600" height="1066"/></a><a class="preview-tile" href="/recent-work/liight-band-promo-shoot-nottingham.html"><img alt="The band in a dark corner beneath a bright, curved ceiling" decoding="async" loading="lazy" src="images/nottingham-band-promo-liight-band-in-corner-under-curved-light.jpg" width="1600" height="1066"/></a></div>
+</div>
+</section>
+<section class="section kind-words" id="reviews">
+<div class="section-head">
+<div>
+<div class="label mono">— Kind words</div>
+<h2 class="display">In their words</h2>
+</div>
+</div>
+<div class="quotes">
+<figure>
+<div class="stars" aria-label="Five star Google review">★★★★★</div>
+<blockquote><p>“She’s the best photographer we have ever worked with. Passionate, talented, involved and creative. … The end products turned out perfect, and exactly what we envisioned.”</p></blockquote>
+<figcaption class="mono">Nick Horton<span>Liight · band promo shoot</span><a href="https://maps.google.com/?cid=15067165605321708136">Read it on Google →</a></figcaption>
+</figure>
+<figure>
+<blockquote><p>“Easily some of the best event photography I’ve seen.”</p></blockquote>
+<figcaption class="mono">Chris Green<span>Panelist · London Holiday SEO Meetup</span><a href="/recent-work/seofomo-london-trapeze-bar.html">See the event →</a></figcaption>
+</figure>
 </div>
 </section>
 <section class="about" id="about">
@@ -944,22 +953,6 @@
 </footer>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-
-// line the hero reviews up with the top of the heading on wide screens
-(function(){
-  const wrap=document.querySelector('.hero-wrap'), rev=document.querySelector('.hero-reviews'), head=document.querySelector('.hero-eyebrow');
-  if(!wrap||!rev||!head) return;
-  const place=()=>{
-    if(window.innerWidth>=1200){
-      rev.style.top=(head.getBoundingClientRect().top-wrap.getBoundingClientRect().top)+'px';
-      rev.style.bottom='auto';
-    } else { rev.style.top=''; rev.style.bottom=''; }
-  };
-  place();
-  window.addEventListener('resize',place);
-  window.addEventListener('load',place);
-  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(place);
-})();
 
 // horizontal preview rails
 document.querySelectorAll('.preview-shell').forEach((shell)=>{
