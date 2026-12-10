@@ -640,10 +640,6 @@
   }
   .about-story h2{font-size:clamp(30px,3.4vw,44px);margin:54px 0 16px;}
   .about-story h2:first-child{margin-top:0;}
-  .duo{display:grid;grid-template-columns:0.62fr 1fr;gap:18px;padding:0 5vw 90px;border-bottom:1px solid var(--line);align-items:end;}
-  .duo figure{margin:0;}
-  .duo img{display:block;width:100%;height:auto;}
-  @media (max-width:700px){ .duo{grid-template-columns:1fr;} }
   .expect{padding:90px 5vw;border-bottom:1px solid var(--line);}
   .expect ol{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:34px;counter-reset:x;}
   .expect li{border-top:1px solid var(--line);padding-top:18px;counter-increment:x;}
@@ -721,15 +717,16 @@
 </header>
 
 <main>
-<section class="about-hero">
-  <div class="hero-text">
+<section class="piece-head about-head">
+  <picture>
+    <source media="(min-aspect-ratio: 1/1)" srcset="/images/irina-holliday-photographer-with-fujifilm-camera-wide.jpg" width="2048" height="1365">
+    <img src="/images/irina-holliday-photographer-with-fujifilm-camera-tall.jpg" alt="Irina Holliday looking down at her Fujifilm camera" width="1066" height="1600" fetchpriority="high" style="object-position:55% 30%;">
+  </picture>
+  <div class="hero-content">
     <a href="/" class="crumb mono">← Home</a>
     <div class="label mono">About · Nottingham, UK</div>
     <h1 class="display">Irina Holliday</h1>
     <p class="stand">Candid event, promo and street photographer, and the person behind Exposing the Ordinary. Nottingham based. Rarely home.</p>
-  </div>
-  <div class="portrait">
-    <img src="/images/irina-holliday-photographer-with-camera-nottingham.jpg" alt="Irina Holliday smiling on a Nottingham street, holding her Fujifilm camera" width="1199" height="1800" fetchpriority="high">
   </div>
 </section>
 
@@ -747,16 +744,16 @@
   <div class="story about-story">
     <h2 class="display">How it started</h2>
     <p>I grew up in Novosibirsk in Russia, lived in Montenegro for a while, and have called Nottingham home since 2016.</p>
-    <p>Photography found me through my husband <strong>Matt</strong>, a brilliant photographer, who handed me his Fujifilm and sent me out on my first photo walk around Nottingham's streets. A couple of walks later I was hooked, bought my own Fujifilm X-T5, and I've barely left the house without it since. Within a year my photos were in print in a local magazine, and <a href="https://fujilove.com/fujilove-magazine-january-2026/">Fujilove magazine</a> followed with an interview.</p>
+    <p>Photography found me through my husband, a brilliant photographer, who handed me his Fujifilm and sent me out on my first photo walk around Nottingham's streets. A couple of walks later I was hooked, bought my own Fujifilm X-T5, and I've barely left the house without it since. Within a year my photos were in print in a local magazine, and <a href="https://fujilove.com/fujilove-magazine-january-2026/">Fujilove magazine</a> followed with an interview.</p>
 
     <h2 class="display">Why “Exposing the Ordinary”</h2>
     <p>What I love most is taking something we all walk past every day and showing it in a way people barely recognise. After I posted a set of Nottingham night shots, someone said I'd given the city a Blade Runner feel. It's still the best compliment I've had.</p>
-    <p>Street photography takes a keen eye and a bit of luck, and when the shot finally comes together it feels like winning the lottery. On a good day, I like to say the photography gods have smiled on me.</p>
+    <p>Street photography takes a keen eye and a bit of luck, and when the shot finally comes together it feels like winning the lottery. On a good day, I like to say the photography gods have smiled upon me.</p>
 
     <h2 class="display">How I work</h2>
     <p>I'm drawn to moments that happen in the wild, and I bring the same instinct to events: no lining people up, no forced smiles, just paying attention until the real moment shows up. Band and promo shoots are the opposite job, building the frame around people who are there to be photographed, and I love that change of pace.</p>
     <p>I've also spent years on the other side of the lens as a hobbyist model, so I know how awkward a camera pointed at you can feel. That's a big part of why I work quietly and keep people at ease.</p>
-    <p>A fun fact to finish: my inspiration to shoot street came from a horror film, <em>Midnight Meat Train</em>, about a night-time street photographer. No serial killers spotted so far.</p>
+    <p>A fun fact to finish: my inspiration to shoot street came from a horror film, <em>Midnight Meat Train</em>, about a night-time street photographer. No serial killers spotted so far (that I know of).</p>
 
     <blockquote class="pull pull-small">
       <p>“The best photographer we have ever worked with.”</p>
@@ -765,10 +762,6 @@
   </div>
 </section>
 
-<section class="duo" aria-label="More photos of Irina">
-  <figure><img src="/images/irina-holliday-photographer-street-portrait-nottingham.jpg" alt="Irina Holliday leaning against a lamppost on a Nottingham street, camera in hand" width="1000" height="1500" loading="lazy"></figure>
-  <figure><img src="/images/irina-holliday-photographer-with-fujifilm-camera.jpg" alt="Irina Holliday looking down at the screen of her Fujifilm camera" width="1600" height="1066" loading="lazy"></figure>
-</section>
 
 <section class="expect" aria-labelledby="exp-h">
   <div class="label mono">— Working with me</div>
