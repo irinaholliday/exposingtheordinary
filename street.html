@@ -82,6 +82,8 @@
     align-items:center;
     padding:22px 5vw;
   }
+  header{transition:background-color .25s, backdrop-filter .25s;}
+  header.scrolled{background:rgba(11,11,13,0.28);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid rgba(237,234,227,0.08);}
   .logo{
     display:flex;
     flex-direction:column;
@@ -714,6 +716,7 @@ document.addEventListener('keydown', (e)=>{
 });
 </script>
 
+<script>(function(){var h=document.querySelector("header");if(!h)return;function s(){h.classList.toggle("scrolled",window.scrollY>40);}s();window.addEventListener("scroll",s,{passive:true});})();</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c32bb16b2d8b4ae8b4ea79db8559ba6d"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
