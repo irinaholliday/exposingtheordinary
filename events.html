@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Conference &amp; Event Photography Nottingham | Irina Holliday</title>
-<meta name="description" content="Panels, talks and conference floors photographed candidly by Irina Holliday, Nottingham &amp; beyond. 41 frames from recent events. Full galleries delivered fast."/>
+<title>Event Photographer Nottingham | Candid Conference &amp; Event Photography</title>
+<meta name="description" content="Candid event photographer in Nottingham. Conferences, panels, launches, meetups and parties photographed naturally, with edited galleries within a week."/>
 <link rel="canonical" href="https://exposingtheordinary.com/events.html"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <meta name="theme-color" content="#0B0B0D"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="Exposing the Ordinary"/>
 <meta property="og:locale" content="en_GB"/>
-<meta property="og:title" content="Conference &amp; Event Photography Nottingham | Irina Holliday"/>
-<meta property="og:description" content="Panels, talks and conference floors photographed candidly by Irina Holliday, Nottingham &amp; beyond. 41 frames from recent events. Full galleries delivered fast."/>
+<meta property="og:title" content="Event Photographer Nottingham | Candid Conference &amp; Event Photography"/>
+<meta property="og:description" content="Candid event photographer in Nottingham. Conferences, panels, launches, meetups and parties photographed naturally, with edited galleries within a week."/>
 <meta property="og:url" content="https://exposingtheordinary.com/events.html"/>
 <meta property="og:image" content="https://exposingtheordinary.com/images/og-image.jpg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
-<meta property="og:image:alt" content="Two speakers reading from a book on stage, photographed candidly by Irina Holliday"/>
+<meta property="og:image:alt" content="Candid event photography by Irina Holliday"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -559,8 +559,143 @@
     border-top:1px solid var(--line);
   }
 
+  /* ---------- RECENT WORK ---------- */
+  .nav-short{display:none;}
   @media (max-width:640px){ .nav-long{display:none;} }
+  .crumb{color:var(--ink-dim);text-decoration:none;display:inline-block;margin-bottom:16px;}
+  .crumb:hover{color:var(--ink);}
+  .piece-head{position:relative;height:100svh;min-height:600px;overflow:hidden;border-bottom:1px solid var(--line);}
+  .piece-head picture, .piece-head picture img{position:absolute;inset:0;width:100%;height:100%;}
+  .piece-head picture img{object-fit:cover;object-position:50% 20%;filter:grayscale(0.1) contrast(1.05);}
+  .piece-head::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg, rgba(11,11,13,0.25) 0%, rgba(11,11,13,0.2) 40%, rgba(11,11,13,0.75) 72%, rgba(11,11,13,0.97) 100%);}
+  .piece-head .hero-content{position:absolute;left:0;right:0;bottom:0;padding:0 5vw 64px;z-index:2;text-shadow:0 1px 14px rgba(0,0,0,0.55);}
+  .piece-head .crumb{color:#d8d4cc;}
+  .piece-head .label{color:var(--red);margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+  .piece-head .label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block;}
+  .piece-head h1{font-size:clamp(44px,7vw,104px);color:#fff;max-width:14ch;}
+  .piece-head .stand{font-style:italic;font-size:clamp(18px,2vw,23px);color:#d8d4cc;max-width:42ch;margin-top:22px;}
+  @media (max-width:640px){ .piece-head .hero-content{padding-bottom:44px;} }
+  .piece-body{padding:90px 5vw;display:grid;grid-template-columns:0.8fr 1.2fr;gap:70px;border-bottom:1px solid var(--line);}
+  @media (max-width:900px){ .piece-body{grid-template-columns:1fr;gap:44px;padding:64px 5vw;} }
+  .facts{list-style:none;border-top:1px solid var(--line);}
+  .facts li{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid var(--line);font-family:'IBM Plex Mono', monospace;font-size:12.5px;}
+  .facts .k{color:var(--ink-dim);text-transform:uppercase;letter-spacing:0.1em;font-size:11px;}
+  .facts .v{text-align:right;}
+  .facts a{text-decoration:none;border-bottom:1px solid var(--red);}
+  .facts a:hover{color:var(--red);}
+  .story p{font-size:19px;color:var(--ink-dim);max-width:58ch;}
+  .story p + p{margin-top:18px;}
+  .story strong{color:var(--ink);font-weight:500;}
+  .story a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--red);}
+  .pull{margin:46px 0 0;padding-left:26px;border-left:2px solid var(--red);}
+  .pull p{font-family:'Bebas Neue', sans-serif;text-transform:uppercase;font-size:clamp(34px,4.4vw,58px);line-height:0.98;color:var(--ink);max-width:16ch;}
+  .pull footer{all:unset;display:block;margin-top:14px;font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-dim);}
+  .piece-gallery{padding:90px 5vw 40px;}
+  .piece-gallery .frame{cursor:zoom-in;}
+  .cta{margin:40px 5vw 110px;padding:56px 6vw;border:1px solid var(--line);background:var(--bg-card);display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;}
+  .cta h2{font-size:clamp(30px,4vw,52px);max-width:20ch;}
+  .cta a.btn{background:var(--red);color:#fff;text-decoration:none;padding:15px 30px;font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;}
+  .cta a.btn:hover{opacity:0.85;}
+  .work-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:40px 28px;}
+  @media (max-width:560px){ .work-grid{grid-template-columns:1fr;} }
+  .work-card{text-decoration:none;display:block;}
+  .work-card .img-wrap{aspect-ratio:4/5;overflow:hidden;background:var(--bg-card);}
+  .work-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s cubic-bezier(.2,.7,.2,1);}
+  .work-card:hover img{transform:scale(1.04);}
+  .work-card .meta{color:var(--red);margin:18px 0 8px;}
+  .work-card h2{font-size:clamp(30px,3vw,42px);}
+  .work-card p{color:var(--ink-dim);margin-top:8px;max-width:40ch;}
+  .work-card .more{display:inline-block;margin-top:14px;color:var(--ink);border-bottom:1px solid var(--red);padding-bottom:3px;}
+  .work-intro{color:var(--ink-dim);font-size:19px;max-width:56ch;margin:-24px 0 60px;}
+  .pull.pull-small{margin-top:30px;}
+  .pull.pull-small p{font-size:clamp(26px,3vw,38px);}
+  .piece-head picture img{object-position:50% 45%;filter:none;}
+  .piece-head::after{background:linear-gradient(180deg, rgba(11,11,13,0.15) 0%, rgba(11,11,13,0) 30%, rgba(11,11,13,0.1) 55%, rgba(11,11,13,0.8) 82%, rgba(11,11,13,0.97) 100%);}
+  .piece-gallery .img-wrap{aspect-ratio:3/2;background:#000;}
+  .piece-gallery .img-wrap img.tall{object-fit:contain;}
+  .review{padding:90px 5vw;border-bottom:1px solid var(--line);display:grid;grid-template-columns:0.8fr 1.2fr;gap:70px;}
+  @media (max-width:900px){ .review{grid-template-columns:1fr;gap:28px;padding:64px 5vw;} }
+  .review .label{color:var(--blue);margin-bottom:14px;}
+  .review h2{font-size:clamp(34px,4vw,56px);}
+  .review .stars{color:var(--red);letter-spacing:0.2em;font-size:20px;margin-top:16px;}
+  .review blockquote p{font-size:19px;color:var(--ink-dim);max-width:60ch;}
+  .review blockquote p + p{margin-top:16px;}
+  .review blockquote footer{all:unset;display:block;margin-top:22px;font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink);}
+  .review a.src{display:inline-block;margin-top:14px;color:var(--ink-dim);font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:3px;}
+  /* Event photography service page */
+  .svc{padding:90px 5vw;border-bottom:1px solid var(--line);}
+  .svc > .label{color:var(--red);}
+  .svc h2.display{font-size:clamp(34px,4.4vw,58px);margin-top:10px;}
+  .svc .lede{color:var(--ink-dim);font-size:19px;max-width:60ch;margin-top:16px;}
+  .svc-grid{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:38px;}
+  .svc-grid li{border-top:1px solid var(--line);padding-top:18px;}
+  .svc-grid h3,.steps h3{font-family:'Bebas Neue',sans-serif;font-weight:400;text-transform:uppercase;font-size:28px;letter-spacing:0.02em;margin-bottom:8px;}
+  .svc-grid p,.steps p{color:var(--ink-dim);font-size:17px;}
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:38px;counter-reset:s;}
+  .steps li{border-top:1px solid var(--line);padding-top:18px;counter-increment:s;}
+  .steps li::before{content:"0" counter(s);display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;color:var(--red);margin-bottom:12px;}
+  @media (max-width:980px){ .svc-grid{grid-template-columns:repeat(2,1fr);} .steps{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .svc-grid,.steps{grid-template-columns:1fr;} }
+  .quotes{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:38px;}
+  .quotes li{border-left:2px solid var(--red);padding-left:22px;}
+  .quotes q{display:block;font-family:'Bebas Neue',sans-serif;text-transform:uppercase;font-size:clamp(28px,2.8vw,40px);line-height:1;color:var(--ink);quotes:"“" "”";}
+  .quotes span{display:block;margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--ink-dim);}
+  .quotes a{color:inherit;}
+  @media (max-width:820px){ .quotes{grid-template-columns:1fr;} }
+  .faq{margin-top:30px;border-top:1px solid var(--line);max-width:900px;}
+  .faq details{border-bottom:1px solid var(--line);padding:18px 0;}
+  .faq summary{cursor:pointer;list-style:none;font-family:'Bebas Neue',sans-serif;text-transform:uppercase;font-size:clamp(22px,2.2vw,28px);letter-spacing:0.02em;display:flex;justify-content:space-between;gap:20px;}
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+";color:var(--red);font-family:'IBM Plex Mono',monospace;font-size:20px;}
+  .faq details[open] summary::after{content:"–";}
+  .faq details p{color:var(--ink-dim);font-size:18px;max-width:62ch;margin-top:12px;}
+  .faq a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--red);}
+  .galleries{padding:90px 5vw 40px;border-bottom:1px solid var(--line);}
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://exposingtheordinary.com/events.html#service",
+      "name": "Event photography in Nottingham",
+      "serviceType": "Event photography",
+      "description": "Candid, documentary-style photography of conferences, panels, talks, book and product launches, meetups, networking events and parties, with an edited gallery delivered within a week.",
+      "url": "https://exposingtheordinary.com/events.html",
+      "provider": { "@id": "https://exposingtheordinary.com/#business" },
+      "areaServed": [
+        { "@type": "City", "name": "Nottingham" },
+        { "@type": "City", "name": "Derby" },
+        { "@type": "City", "name": "Leicester" },
+        { "@type": "City", "name": "Loughborough" },
+        { "@type": "City", "name": "Sheffield" },
+        { "@type": "City", "name": "London" },
+        { "@type": "AdministrativeArea", "name": "East Midlands" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://exposingtheordinary.com/events.html#faq",
+      "mainEntity": [
+        { "@type": "Question", "name": "How much does event photography cost?", "acceptedAnswer": { "@type": "Answer", "text": "Every event is different, so I quote for each one. Send me the date, the location, roughly how many hours you need and what kind of event it is, and I'll come back with a price, usually within two days." } },
+        { "@type": "Question", "name": "How quickly will we get the photos?", "acceptedAnswer": { "@type": "Answer", "text": "You get a fully edited gallery within a week of the event, often sooner." } },
+        { "@type": "Question", "name": "Do you travel outside Nottingham?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. I'm based in Nottingham and regularly work across the East Midlands, including Derby, Leicester and Loughborough, as well as Sheffield and London. Further afield is fine too; just ask." } },
+        { "@type": "Question", "name": "Will you pose people or interrupt the event?", "acceptedAnswer": { "@type": "Answer", "text": "No. My style is candid: I work quietly in the background and photograph what actually happens, so your guests can relax and your speakers can focus." } },
+        { "@type": "Question", "name": "Can we use the photos for marketing and press?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The photos are edited and delivered ready for social media, your website, press releases and event recaps. If you need anything specific, such as images for a sponsor or a particular format, tell me when you book." } },
+        { "@type": "Question", "name": "What do you need from us before the event?", "acceptedAnswer": { "@type": "Answer", "text": "The running order, the address and timings, and any must-have shots, such as key speakers or sponsors. A short call beforehand is usually enough." } }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://exposingtheordinary.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Event photography", "item": "https://exposingtheordinary.com/events.html" }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -578,21 +713,89 @@
     <div class="brand-sub mono">Real moments. True stories.</div>
   </a>
   <nav>
-    <a href="events.html">Events</a>
-    <a href="street.html">Street</a>
+    <a href="/events.html" aria-current="page">Events</a>
+    <a href="/street.html">Street</a>
     <a href="/recent-work.html"><span class="nav-long">Recent </span>Work</a>
     <a href="/about.html">About</a>
-    <a href="index.html#contact">Contact</a>
+    <a href="/#contact">Contact</a>
     <span class="nav-dot" aria-hidden="true"></span>
   </nav>
 </header>
 
-<section class="section" style="padding-top:150px;">
+<main>
+<section class="piece-head">
+  <picture>
+    <source media="(min-aspect-ratio: 1/1)" srcset="/images/london-seofomo-guest-in-glasses-laughing-wide.jpg" width="2400" height="1350">
+    <img src="/images/london-seofomo-guest-in-glasses-laughing-tall.jpg" alt="A guest in glasses laughing among warm lights at an event" width="1067" height="1600" fetchpriority="high">
+  </picture>
+  <div class="hero-content">
+    <a href="/" class="crumb mono">← Home</a>
+    <div class="label mono">Event photography · Nottingham &amp; beyond</div>
+    <h1 class="display">Event photographer in Nottingham</h1>
+    <p class="stand">Candid photos of conferences, panels, launches and parties: the real moments, not stiff poses. Edited galleries within a week.</p>
+  </div>
+</section>
+
+<section class="piece-body">
+  <ul class="facts" aria-label="At a glance">
+    <li><span class="k">Based in</span><span class="v">Nottingham</span></li>
+    <li><span class="k">Covering</span><span class="v">East Midlands, Sheffield, London &amp; beyond</span></li>
+    <li><span class="k">Style</span><span class="v">Candid, documentary</span></li>
+    <li><span class="k">Delivery</span><span class="v">Edited gallery within a week</span></li>
+    <li><span class="k">Recent clients</span><span class="v"><a href="/recent-work/seofomo-london-trapeze-bar.html">SEOFOMO</a> · <a href="/recent-work/clara-soteras-book-presentation-london.html">Clara Soteras</a></span></li>
+    <li><span class="k">Replies</span><span class="v">Usually within 2 days</span></li>
+  </ul>
+
+  <div class="story">
+    <p>I'm <a href="/about.html">Irina Holliday</a>, a candid event photographer based in Nottingham. I photograph <strong>conferences, panels, talks, book and product launches, meetups and parties</strong>, across the East Midlands and further afield.</p>
+    <p>My background is street photography, which taught me to spot the moment just before it happens: the speaker mid-sentence, the laugh between sessions, the conversation over coffee that made the day worth being at. I work quietly in the background, so guests relax and forget the camera is there.</p>
+    <p>You get a fully edited gallery within a week, ready for your social media, website, press and next year's promotion.</p>
+    <blockquote class="pull pull-small">
+      <p>“Easily some of the best event photography I’ve seen.”</p>
+      <footer>Chris Green, panelist · <a href="/recent-work/seofomo-london-trapeze-bar.html" style="color:inherit;">See the event</a></footer>
+    </blockquote>
+  </div>
+</section>
+
+<section class="svc" aria-labelledby="cover-h">
+  <div class="label mono">— What I photograph</div>
+  <h2 class="display" id="cover-h">Events I cover</h2>
+  <ul class="svc-grid">
+    <li><h3>Conferences</h3><p>Speakers, packed rooms, breakout sessions and the busy spaces in between.</p></li>
+    <li><h3>Panels &amp; talks</h3><p>Expressions, gestures and audience reactions, captured without interrupting.</p></li>
+    <li><h3>Book &amp; product launches</h3><p>The reveal, the readings, the queue for signatures and the people who came.</p></li>
+    <li><h3>Meetups &amp; networking</h3><p>Natural, relaxed shots of people actually talking to each other.</p></li>
+    <li><h3>Parties &amp; celebrations</h3><p>Work parties, community events and evenings worth remembering.</p></li>
+    <li><h3>Brand &amp; community events</h3><p>Photos you can use for recaps, sponsors and next year's promotion.</p></li>
+  </ul>
+</section>
+
+<section class="svc" aria-labelledby="how-h">
+  <div class="label mono">— How it works</div>
+  <h2 class="display" id="how-h">From enquiry to gallery</h2>
+  <ol class="steps">
+    <li><h3>Get in touch</h3><p>Send the date, location, rough hours and the type of event. I'll reply with a quote, usually within two days.</p></li>
+    <li><h3>Plan</h3><p>A short call or a few emails: the running order, key people and any must-have shots.</p></li>
+    <li><h3>On the day</h3><p>I blend in and photograph what actually happens, so the photos feel like the day really felt.</p></li>
+    <li><h3>Your gallery</h3><p>A fully edited online gallery within a week, ready to share and use.</p></li>
+  </ol>
+</section>
+
+<section class="svc" aria-labelledby="say-h">
+  <div class="label mono">— Kind words</div>
+  <h2 class="display" id="say-h">What clients say</h2>
+  <ul class="quotes">
+    <li><q>Easily some of the best event photography I’ve seen</q><span>Chris Green · SEO panelist</span></li>
+    <li><q>You captured wonderful feelings</q><span>Clara Soteras · Author · <a href="/recent-work/clara-soteras-book-presentation-london.html">Book presentation</a></span></li>
+    <li><q>These are amazing!</q><span>Aleyda Solis · SEOFOMO · <a href="/recent-work/seofomo-london-trapeze-bar.html">London meetup</a></span></li>
+  </ul>
+</section>
+
+<section class="galleries">
   <div class="section-head">
     <div>
-      <a href="/" class="mono ink-dim" style="text-decoration:none; display:inline-block; margin-bottom:16px;">← Back home</a>
-      <div class="label mono">— Archive 01</div>
-      <h1 class="display">Event photography</h1>
+      <div class="label mono">— Recent events</div>
+      <h2 class="display">From the archive</h2>
     </div>
     <div class="count mono">41 frames selected</div>
   </div>
@@ -616,11 +819,30 @@
   <div class="event-group">
     <div class="event-group-head">
       <span class="mono">Event III</span>
-      <span class="mono ink-dim">Talk &amp; audience, close coverage</span>
+      <span class="mono ink-dim">Freedom Zone London festival for political prisoners, by <a href="https://www.rusdemsociety.co.uk/" class="view-all">Russian Democratic Society</a> &amp; <a href="https://freedom-zone.com/" class="view-all">Freedom Zone</a></span>
     </div>
     <div class="filmstrip" id="filmstrip-2"></div>
   </div>
 </section>
+
+<section class="svc" aria-labelledby="faq-h">
+  <div class="label mono">— Questions</div>
+  <h2 class="display" id="faq-h">Frequently asked</h2>
+  <div class="faq">
+    <details><summary>How much does event photography cost?</summary><p>Every event is different, so I quote for each one. Send me the date, the location, roughly how many hours you need and what kind of event it is, and I'll come back with a price, usually within two days.</p></details>
+    <details><summary>How quickly will we get the photos?</summary><p>You get a fully edited gallery within a week of the event, often sooner.</p></details>
+    <details><summary>Do you travel outside Nottingham?</summary><p>Yes. I'm based in Nottingham and regularly work across the East Midlands, including Derby, Leicester and Loughborough, as well as Sheffield and London. Further afield is fine too; just ask.</p></details>
+    <details><summary>Will you pose people or interrupt the event?</summary><p>No. My style is candid: I work quietly in the background and photograph what actually happens, so your guests can relax and your speakers can focus.</p></details>
+    <details><summary>Can we use the photos for marketing and press?</summary><p>Yes. The photos are edited and delivered ready for social media, your website, press releases and event recaps. If you need anything specific, such as images for a sponsor or a particular format, tell me when you book.</p></details>
+    <details><summary>What do you need from us before the event?</summary><p>The running order, the address and timings, and any must-have shots, such as key speakers or sponsors. A short call beforehand is usually enough.</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <h2 class="display">Planning an event in Nottingham or beyond?</h2>
+  <a class="btn" href="/#contact">Get a quote</a>
+</section>
+</main>
 
 <footer>
   <span>© <span id="year"></span> Exposing The Ordinary — Irina Holliday · <a href="/privacy.html" style="color:inherit;">Privacy</a></span>
@@ -629,9 +851,9 @@
 
 <div class="lightbox" id="lightbox">
   <button class="lb-close" id="lbClose">Close ✕</button>
-  <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
   <img id="lbImg" src="" alt="">
-  <button class="lb-nav lb-next" id="lbNext">›</button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo">›</button>
   <div class="lb-meta mono" id="lbMeta"></div>
 </div>
 
