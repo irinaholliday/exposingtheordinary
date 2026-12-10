@@ -81,9 +81,7 @@
     justify-content:space-between;
     align-items:center;
     padding:22px 5vw;
-    background:linear-gradient(180deg,rgba(11,11,13,0.72) 0%,rgba(11,11,13,0.38) 60%,rgba(11,11,13,0) 100%);
   }
-  header.scrolled{background:var(--bg);border-bottom:1px solid var(--line);}
   .logo{
     display:flex;
     flex-direction:column;
@@ -787,7 +785,6 @@
 
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 
-<script>(function(){var h=document.querySelector("header");if(!h)return;function s(){h.classList.toggle("scrolled",window.scrollY>40);}s();window.addEventListener("scroll",s,{passive:true});})();</script>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c32bb16b2d8b4ae8b4ea79db8559ba6d"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
