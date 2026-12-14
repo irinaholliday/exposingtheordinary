@@ -607,6 +607,11 @@
   .work-card p{color:var(--ink-dim);margin-top:8px;max-width:40ch;}
   .work-card .more{display:inline-block;margin-top:14px;color:var(--ink);border-bottom:1px solid var(--red);padding-bottom:3px;}
   .work-intro{color:var(--ink-dim);font-size:19px;max-width:56ch;margin:-24px 0 60px;}
+  /* Add to Event badge */
+  footer{align-items:center;gap:18px;}
+  .foot-right{display:flex;align-items:center;gap:22px;}
+  .ate-badge img{display:block;width:72px;height:72px;}
+  @media (max-width:640px){ footer{flex-direction:column;text-align:center;} .foot-right{flex-direction:column;gap:16px;} }
 </style>
 <script type="application/ld+json">
 {
@@ -869,7 +874,7 @@
 
 <footer>
   <span>© <span id="year"></span> Exposing The Ordinary — Irina Holliday · <a href="/privacy.html" style="color:inherit;">Privacy</a></span>
-  <span>Real moments. True stories.</span>
+  <span class="foot-right"><span>Real moments. True stories.</span><a class="ate-badge" target="_parent" href="https://www.addtoevent.co.uk/suppliers/exposing-the-ordinary"><img src="https://www.addtoevent.co.uk/sites/default/files/badges/featured_circular_white_small.png" alt="Add To Event Featured Supplier" width="72" height="72" loading="lazy"></a></span>
 </footer>
 
 <div class="lightbox" id="lightbox">
