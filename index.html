@@ -737,6 +737,11 @@
   }
 
   @media (max-width:640px){ .nav-long{display:none;} }
+  /* Add to Event badge */
+  footer{align-items:center;gap:18px;}
+  .foot-right{display:flex;align-items:center;gap:22px;}
+  .ate-badge img{display:block;width:72px;height:72px;}
+  @media (max-width:640px){ footer{flex-direction:column;text-align:center;} .foot-right{flex-direction:column;gap:16px;} }
 </style>
 <script type="application/ld+json">
 {
@@ -770,7 +775,8 @@
   },
   "sameAs": [
     "https://www.instagram.com/exposingtheordinary",
-    "https://maps.google.com/?cid=15067165605321708136"
+    "https://maps.google.com/?cid=15067165605321708136",
+    "https://www.addtoevent.co.uk/suppliers/exposing-the-ordinary"
   ],
   "hasMap": "https://maps.google.com/?cid=15067165605321708136"
 }
@@ -993,7 +999,7 @@
 </section>
 <footer>
 <span>© <span id="year"></span> Exposing The Ordinary — Irina Holliday · <a href="/privacy.html" style="color:inherit;">Privacy</a></span>
-<span>Real moments. True stories.</span>
+<span class="foot-right"><span>Real moments. True stories.</span><a class="ate-badge" target="_parent" href="https://www.addtoevent.co.uk/suppliers/exposing-the-ordinary"><img src="https://www.addtoevent.co.uk/sites/default/files/badges/featured_circular_white_small.png" alt="Add To Event Featured Supplier" width="72" height="72" loading="lazy"></a></span>
 </footer>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
