@@ -171,8 +171,8 @@
     .logo-dot{width:4px;height:4px;margin-top:4px;}
     header .brand-sub{font-size:7.5px;gap:5px;letter-spacing:0.06em;}
     .tagline-dot{width:3px;height:3px;}
-    header nav{gap:12px;}
-    header nav a{font-size:8.5px;letter-spacing:0.05em;}
+    header nav{gap:9px;}
+    header nav a{font-size:8.5px;letter-spacing:0.02em;}
     .nav-dot{width:5px;height:5px;margin-left:2px;}
   }
 
@@ -559,10 +559,9 @@
     border-top:1px solid var(--line);
   }
 
-  @media (max-width:640px){ .nav-long{display:none;} }
   /* Award feature */
   .award{display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start;margin-bottom:90px;padding-bottom:90px;border-bottom:1px solid var(--line);}
-  .award-photo{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;}
+  .award-photo{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;}
   .award-photo img{display:block;width:100%;height:auto;}
   .award-photo:focus-visible{outline:2px solid var(--red);outline-offset:4px;}
   .award .label{color:var(--red);margin-bottom:18px;}
@@ -571,7 +570,15 @@
   .award p + p{margin-top:22px;}
   .award p a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:3px;}
   @media (max-width:760px){ .award{grid-template-columns:1fr;gap:28px;margin-bottom:60px;padding-bottom:60px;} }
-  .fno-award{color:var(--red);}
+  .photo-logo,.photo-tag{position:absolute;z-index:2;left:12px;pointer-events:none;}
+  .photo-logo{top:12px;}
+  .photo-logo img.photo-logo-img{display:block;width:52px;height:52px;aspect-ratio:auto;object-fit:contain;transform:none;filter:none;}
+  .photo-tag{left:auto;right:12px;bottom:12px;background:var(--red);color:#fff;font-size:13px;line-height:1.2;letter-spacing:0.12em;white-space:nowrap;padding:10px 16px;}
+  .frame .img-wrap:has(.photo-tag){position:relative;}
+  .award-photo .photo-logo{top:20px;left:20px;}
+  .award-photo img.photo-logo-img{width:80px;height:80px;}
+  .award-photo .photo-tag{bottom:20px;right:20px;font-size:17px;padding:14px 22px;}
+  @media (max-width:760px){ .award-photo .photo-logo{top:14px;left:14px;} .award-photo img.photo-logo-img{width:64px;height:64px;} .award-photo .photo-tag{bottom:14px;right:14px;font-size:14px;padding:12px 18px;} }
   /* Add to Event badge */
   footer{align-items:center;gap:18px;}
   .foot-right{display:flex;align-items:center;gap:22px;}
@@ -597,7 +604,7 @@
   <nav>
     <a href="events.html">Events</a>
     <a href="street.html">Street</a>
-    <a href="/recent-work.html"><span class="nav-long">Recent </span>Work</a>
+    <a href="/recent-work.html">Stories</a>
     <a href="/about.html">About</a>
     <a href="/#contact">Contact</a>
     <span class="nav-dot" aria-hidden="true"></span>
@@ -617,11 +624,13 @@
   <section class="award" aria-labelledby="award-h">
     <button class="award-photo" id="awardPhoto" type="button" aria-label="View Modern renaissance larger">
       <img src="images/street-photography-face-glimpsed-through-rain-speckled-glass.jpg" alt="Modern renaissance: a face glimpsed through rain-speckled glass and houseplant leaves" width="1067" height="1600" fetchpriority="high">
+      <span class="photo-logo"><img class="photo-logo-img" src="images/street-photographers-foundation-logo.png" alt="" width="192" height="192"/></span><span class="photo-tag mono">Jurors' pick 2026</span>
     </button>
     <div>
       <div class="label mono">— Jurors' pick 2026</div>
       <h2 class="display" id="award-h">Modern renaissance</h2>
       <p>Chosen as one of the jurors' picks in the Street Photographers Foundation Awards 2026, and used as the cover of their winners announcement on Instagram.</p>
+      <p><a class="mono" href="/recent-work/modern-renaissance-street-photo-nottingham.html">Read the story behind it →</a></p>
       <p><a class="mono" href="https://streetphotographersfoundation.com/street-photography-foundation-awards-2026-winner-second-edition/" rel="noopener">See the winners and jurors' picks →</a></p>
     </div>
   </section>
@@ -688,9 +697,9 @@ eventGroups.forEach((group) => {
     frame.dataset.index = i;
     frame.innerHTML = `
       <div class="sprocket-row">${Array(10).fill('<span></span>').join('')}</div>
-      <div class="img-wrap"><img src="images/${p.file}" alt="${p.alt}" loading="lazy"></div>
+      <div class="img-wrap"><img src="images/${p.file}" alt="${p.alt}" loading="lazy">${p.award ? `<span class="photo-logo"><img class="photo-logo-img" src="images/street-photographers-foundation-logo.png" alt="" width="192" height="192"></span><span class="photo-tag mono">${p.award}</span>` : ''}</div>
       <div class="meta">
-        <span class="mono fno-index">FR.${String(i+1).padStart(2,'0')}</span>${p.award ? `<span class="mono fno-award">${p.award}</span>` : ''}
+        <span class="mono fno-index">FR.${String(i+1).padStart(2,'0')}</span>
       </div>
     `;
     strip.appendChild(frame);
