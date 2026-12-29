@@ -285,12 +285,18 @@
   .hero-press{margin-top:30px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 0;}
   .hero-press span{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-dim);margin-right:16px;}
   .hero-press a{font-family:'Bebas Neue', sans-serif;font-size:clamp(24px,2vw,30px);letter-spacing:0.04em;color:#F3EEE4;text-decoration:none;border-bottom:1px solid transparent;transition:color .2s ease,border-color .2s ease;line-height:1.1;}
-  .award-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;margin:-26px 0 34px;}
-  .award-line .mono{color:var(--red);font-size:11px;letter-spacing:0.14em;}
-  .award-line a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--red);font-size:19px;}
-  .award-line a:hover{color:#fff;}
   .preview-tile:has(.tile-tag){position:relative;}
   .tile-tag{position:absolute;left:12px;bottom:12px;z-index:2;background:var(--red);color:#fff;font-size:10px;letter-spacing:0.12em;padding:6px 10px;}
+  .hero-award{display:flex;align-items:center;gap:14px;margin-top:24px;text-decoration:none;align-self:flex-start;}
+  .hero .hero-award img{position:static;display:block;width:60px;height:60px;flex:none;object-fit:contain;filter:none;opacity:1;transform:none;animation:none;}
+  .hero-award strong{display:block;font-size:clamp(24px,2vw,30px);letter-spacing:0.04em;line-height:1;color:#F3EEE4;}
+  .hero-award .mono{display:block;margin-top:6px;font-size:10px;letter-spacing:0.12em;color:var(--ink-dim);}
+  .hero-award:hover strong{color:#fff;}
+  .hero-award:hover .mono{color:var(--ink);}
+  @media (min-width:1100px){
+    .hero-award{position:absolute;right:5vw;bottom:clamp(36px,5vh,56px);margin:0;flex-direction:row-reverse;text-align:right;}
+  }
+  @media (min-width:1100px) and (max-height:780px){ .hero-award{bottom:24px;} .hero .hero-award img{width:52px;height:52px;} }
   .hero-press a:hover{color:#fff;border-bottom-color:var(--red);}
   .hero-press i{font-style:normal;color:var(--red);margin:0 12px;font-size:20px;}
   @media (min-width:1100px){
@@ -833,6 +839,10 @@
 <a class="btn btn-ghost mono" href="#contact">Get in touch</a>
 </div>
 <p class="hero-press"><span class="mono">As featured in</span><a href="https://fujilove.com/fujilove-magazine-january-2026/" rel="noopener">Fujilove</a><i aria-hidden="true">·</i><a href="https://leftlion.co.uk/features/?tag=magazine" rel="noopener">LeftLion</a><i aria-hidden="true">·</i><a href="https://www.instagram.com/visitnotts/" rel="noopener">Visit Notts</a></p>
+<a class="hero-award" href="https://streetphotographersfoundation.com/street-photography-foundation-awards-2026-winner-second-edition/" rel="noopener">
+<img src="images/street-photographers-foundation-logo.png" alt="Street Photographers Foundation" width="192" height="192"/>
+<span><strong class="display">Jurors' pick 2026</strong><span class="mono">Street Photographers Foundation Awards</span></span>
+</a>
 </div>
 </section>
 <section class="intro">
@@ -868,7 +878,6 @@
 </div>
 <a class="view-all mono" href="street.html">View full gallery — 18 frames →</a>
 </div>
-<p class="award-line"><span class="mono">Jurors' pick</span><a href="https://streetphotographersfoundation.com/street-photography-foundation-awards-2026-winner-second-edition/" rel="noopener">Street Photographers Foundation Awards 2026</a></p>
 <div class="preview-shell">
 <div aria-label="Street gallery controls" class="preview-controls">
 <button aria-label="Scroll street photographs left" class="preview-arrow preview-prev" type="button">←</button>
