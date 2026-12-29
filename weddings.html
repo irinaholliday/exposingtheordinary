@@ -663,6 +663,19 @@
   @media (max-aspect-ratio: 1/1){ .piece-head picture img{object-position:40% 20%;} }
   .piece-head .label{color:#F3EEE4;}
   .piece-head h1{font-size:clamp(44px,5.6vw,84px);}
+  /* One section per couple */
+  .couples{padding:90px 5vw 100px;border-bottom:1px solid var(--line);}
+  .couples > .label{color:var(--red);}
+  .couples > h2{font-size:clamp(34px,4.4vw,58px);margin-top:10px;}
+  .couple{margin-top:56px;}
+  .couple + .couple{margin-top:110px;padding-top:90px;border-top:1px solid var(--line);}
+  .couple-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:34px;}
+  .couple-head .label{color:var(--ink-dim);}
+  .couple-head h3{font-size:clamp(46px,6.4vw,92px);line-height:0.95;margin-top:12px;color:var(--ink);}
+  .couple-head p{color:var(--ink-dim);font-style:italic;font-size:19px;margin-top:12px;max-width:46ch;}
+  .couple-btn{flex-shrink:0;border:1px solid var(--red);color:var(--ink);text-decoration:none;padding:15px 24px;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;transition:background 0.25s ease;}
+  .couple-btn:hover{background:var(--red);color:#fff;}
+  @media (max-width:760px){ .couple-head{flex-direction:column;align-items:flex-start;gap:22px;} .couple + .couple{margin-top:72px;padding-top:64px;} }
 </style>
 <script type="application/ld+json">
 {
@@ -857,122 +870,63 @@
   </ul>
 </section>
 
-<section class="galleries">
-  <div class="section-head">
-    <div>
-      <div class="label mono">— Recent couples</div>
-      <h2 class="display">Their days</h2>
-    </div>
-    <div class="count mono">18 frames selected</div>
-  </div>
-
-  <div class="event-group">
-    <div class="event-group-head">
-      <span class="mono">Jessie &amp; Will</span>
-      <span class="mono ink-dim">Civil partnership, Lewisham, London · <a href="/recent-work/civil-partnership-lewisham-registry-office.html" class="view-all">The story →</a></span>
+<section class="couples" aria-labelledby="couples-h">
+  <div class="label mono">— Recent couples</div>
+  <h2 class="display" id="couples-h">Their stories</h2>
+  <article class="couple">
+    <div class="couple-head">
+      <div>
+        <div class="label mono">Civil partnership · Lewisham, London</div>
+        <h3 class="display">Jessie &amp; Will</h3>
+        <p>A registry office, 45 guests and a festive pub party, eight days before Christmas.</p>
+      </div>
+      <a class="couple-btn mono" href="/recent-work/civil-partnership-lewisham-registry-office.html">See all 15 photos →</a>
     </div>
     <div class="filmstrip">
       <figure class="frame reveal" data-index="0">
         <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/lewisham-civil-partnership-jessie-and-will-in-corridor.jpg" alt="Jessie and Will facing each other in the corridor at Lewisham registry office before their civil partnership" width="1066" height="1600" loading="lazy"></div>
+        <div class="img-wrap"><img src="/images/lewisham-civil-partnership-couple-behind-blue-flowers.jpg" alt="Jessie and Will facing each other during their civil partnership ceremony, seen over blue flowers" width="1066" height="1600" loading="lazy"></div>
         <figcaption class="meta"><span class="mono fno-index">FR.01</span></figcaption>
       </figure>
       <figure class="frame reveal" data-index="1">
         <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/lewisham-civil-partnership-couple-behind-blue-flowers.jpg" alt="Jessie and Will facing each other during their civil partnership ceremony, seen over blue flowers" width="1066" height="1600" loading="lazy"></div>
+        <div class="img-wrap"><img src="/images/lewisham-civil-partnership-jessie-laughing-with-will.jpg" alt="Jessie laughing out loud beside Will during their civil partnership ceremony" width="1600" height="1066" loading="lazy"></div>
         <figcaption class="meta"><span class="mono fno-index">FR.02</span></figcaption>
       </figure>
       <figure class="frame reveal" data-index="2">
         <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/lewisham-civil-partnership-jessie-laughing-with-will.jpg" alt="Jessie laughing out loud beside Will during their civil partnership ceremony" width="1600" height="1066" loading="lazy"></div>
+        <div class="img-wrap"><img src="/images/lewisham-civil-partnership-paper-crown.jpg" alt="Jessie putting a green paper crown on Will's head" width="1066" height="1600" loading="lazy"></div>
         <figcaption class="meta"><span class="mono fno-index">FR.03</span></figcaption>
       </figure>
+    </div>
+  </article>
+  <article class="couple">
+    <div class="couple-head">
+      <div>
+        <div class="label mono">Pre-wedding shoot · Sheffield</div>
+        <h3 class="display">Talwinder &amp; Ishmeet</h3>
+        <p>A stroll around the city, a stop for coffee and one very big red door.</p>
+      </div>
+      <a class="couple-btn mono" href="/recent-work/pre-wedding-shoot-sheffield.html">See all 12 photos →</a>
+    </div>
+    <div class="filmstrip">
       <figure class="frame reveal" data-index="3">
         <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/lewisham-civil-partnership-signing.jpg" alt="Will signing the paperwork while Jessie smiles beside him" width="1600" height="1066" loading="lazy"></div>
-        <figcaption class="meta"><span class="mono fno-index">FR.04</span></figcaption>
+        <div class="img-wrap"><img src="/images/sheffield-pre-wedding-shoot-couple-walking-up-steps.jpg" alt="Talwinder and Ishmeet walking up a path of steps hand in hand in Sheffield" width="1066" height="1600" loading="lazy"></div>
+        <figcaption class="meta"><span class="mono fno-index">FR.01</span></figcaption>
       </figure>
       <figure class="frame reveal" data-index="4">
         <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/lewisham-civil-partnership-selfie-on-bench.jpg" alt="Will sitting on Jessie's lap on a bench while they take a selfie" width="1066" height="1600" loading="lazy"></div>
-        <figcaption class="meta"><span class="mono fno-index">FR.05</span></figcaption>
+        <div class="img-wrap"><img src="/images/sheffield-pre-wedding-shoot-twirl.jpg" alt="Talwinder and Ishmeet mid-twirl beside wild grasses in low sun" width="1600" height="1066" loading="lazy"></div>
+        <figcaption class="meta"><span class="mono fno-index">FR.02</span></figcaption>
       </figure>
       <figure class="frame reveal" data-index="5">
         <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/lewisham-civil-partnership-black-and-white-portrait.jpg" alt="Black and white portrait of Jessie and Will in their suits, smiling at the camera" width="1600" height="1066" loading="lazy"></div>
-        <figcaption class="meta"><span class="mono fno-index">FR.06</span></figcaption>
-      </figure>
-      <figure class="frame reveal" data-index="6">
-        <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/lewisham-civil-partnership-pulling-a-cracker.jpg" alt="Will grinning as he pulls a Christmas cracker at the pub" width="1600" height="1066" loading="lazy"></div>
-        <figcaption class="meta"><span class="mono fno-index">FR.07</span></figcaption>
-      </figure>
-      <figure class="frame reveal" data-index="7">
-        <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/lewisham-civil-partnership-paper-crown.jpg" alt="Jessie putting a green paper crown on Will's head" width="1066" height="1600" loading="lazy"></div>
-        <figcaption class="meta"><span class="mono fno-index">FR.08</span></figcaption>
-      </figure>
-      <figure class="frame reveal" data-index="8">
-        <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/lewisham-civil-partnership-hug-in-paper-crown.jpg" alt="Jessie in a green paper crown, laughing as she hugs a guest at the pub" width="1066" height="1600" loading="lazy"></div>
-        <figcaption class="meta"><span class="mono fno-index">FR.09</span></figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <div class="event-group">
-    <div class="event-group-head">
-      <span class="mono">Talwinder &amp; Ishmeet</span>
-      <span class="mono ink-dim">Pre-wedding shoot, Sheffield · <a href="/recent-work/pre-wedding-shoot-sheffield.html" class="view-all">The story →</a></span>
-    </div>
-    <div class="filmstrip">
-      <figure class="frame reveal" data-index="9">
-        <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/sheffield-pre-wedding-shoot-couple-walking-up-steps.jpg" alt="Talwinder and Ishmeet walking up a path of steps hand in hand in Sheffield" width="1066" height="1600" loading="lazy"></div>
-        <figcaption class="meta"><span class="mono fno-index">FR.10</span></figcaption>
-      </figure>
-      <figure class="frame reveal" data-index="10">
-        <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/sheffield-pre-wedding-shoot-sitting-on-steps.jpg" alt="Talwinder and Ishmeet sitting on steps in the sun, smiling at each other" width="1600" height="1066" loading="lazy"></div>
-        <figcaption class="meta"><span class="mono fno-index">FR.11</span></figcaption>
-      </figure>
-      <figure class="frame reveal" data-index="11">
-        <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/sheffield-pre-wedding-shoot-holding-hands.jpg" alt="Close-up of Talwinder and Ishmeet holding hands, in black and white" width="1066" height="1600" loading="lazy"></div>
-        <figcaption class="meta"><span class="mono fno-index">FR.12</span></figcaption>
-      </figure>
-      <figure class="frame reveal" data-index="12">
-        <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/sheffield-pre-wedding-shoot-laughing-over-coffee.jpg" alt="Talwinder and Ishmeet laughing together at a café table" width="1066" height="1600" loading="lazy"></div>
-        <figcaption class="meta"><span class="mono fno-index">FR.13</span></figcaption>
-      </figure>
-      <figure class="frame reveal" data-index="13">
-        <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/sheffield-pre-wedding-shoot-brushing-back-hair.jpg" alt="One of the couple brushing back the other's hair under the trees while they both smile" width="1600" height="1066" loading="lazy"></div>
-        <figcaption class="meta"><span class="mono fno-index">FR.14</span></figcaption>
-      </figure>
-      <figure class="frame reveal" data-index="14">
-        <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/sheffield-pre-wedding-shoot-on-a-bench.jpg" alt="Talwinder and Ishmeet smiling at each other, one sitting on a wooden bench and one in front of it" width="1066" height="1600" loading="lazy"></div>
-        <figcaption class="meta"><span class="mono fno-index">FR.15</span></figcaption>
-      </figure>
-      <figure class="frame reveal" data-index="15">
-        <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/sheffield-pre-wedding-shoot-twirl.jpg" alt="Talwinder and Ishmeet mid-twirl beside wild grasses in low sun" width="1600" height="1066" loading="lazy"></div>
-        <figcaption class="meta"><span class="mono fno-index">FR.16</span></figcaption>
-      </figure>
-      <figure class="frame reveal" data-index="16">
-        <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-        <div class="img-wrap"><img src="/images/sheffield-pre-wedding-shoot-golden-light.jpg" alt="Talwinder and Ishmeet with their foreheads together, backlit by low sun" width="1600" height="1066" loading="lazy"></div>
-        <figcaption class="meta"><span class="mono fno-index">FR.17</span></figcaption>
-      </figure>
-      <figure class="frame reveal" data-index="17">
-        <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
         <div class="img-wrap"><img src="/images/sheffield-pre-wedding-shoot-red-door.jpg" alt="Talwinder and Ishmeet leaning on either side of a tall red door, reaching for each other's hands" width="1066" height="1600" loading="lazy"></div>
-        <figcaption class="meta"><span class="mono fno-index">FR.18</span></figcaption>
+        <figcaption class="meta"><span class="mono fno-index">FR.03</span></figcaption>
       </figure>
     </div>
-  </div>
+  </article>
 </section>
 
 <section class="svc" aria-labelledby="how-h">
@@ -1020,7 +974,7 @@
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-const photos = [{"file": "lewisham-civil-partnership-jessie-and-will-in-corridor.jpg", "alt": "Jessie and Will facing each other in the corridor at Lewisham registry office before their civil partnership"}, {"file": "lewisham-civil-partnership-couple-behind-blue-flowers.jpg", "alt": "Jessie and Will facing each other during their civil partnership ceremony, seen over blue flowers"}, {"file": "lewisham-civil-partnership-jessie-laughing-with-will.jpg", "alt": "Jessie laughing out loud beside Will during their civil partnership ceremony"}, {"file": "lewisham-civil-partnership-signing.jpg", "alt": "Will signing the paperwork while Jessie smiles beside him"}, {"file": "lewisham-civil-partnership-selfie-on-bench.jpg", "alt": "Will sitting on Jessie's lap on a bench while they take a selfie"}, {"file": "lewisham-civil-partnership-black-and-white-portrait.jpg", "alt": "Black and white portrait of Jessie and Will in their suits, smiling at the camera"}, {"file": "lewisham-civil-partnership-pulling-a-cracker.jpg", "alt": "Will grinning as he pulls a Christmas cracker at the pub"}, {"file": "lewisham-civil-partnership-paper-crown.jpg", "alt": "Jessie putting a green paper crown on Will's head"}, {"file": "lewisham-civil-partnership-hug-in-paper-crown.jpg", "alt": "Jessie in a green paper crown, laughing as she hugs a guest at the pub"}, {"file": "sheffield-pre-wedding-shoot-couple-walking-up-steps.jpg", "alt": "Talwinder and Ishmeet walking up a path of steps hand in hand in Sheffield"}, {"file": "sheffield-pre-wedding-shoot-sitting-on-steps.jpg", "alt": "Talwinder and Ishmeet sitting on steps in the sun, smiling at each other"}, {"file": "sheffield-pre-wedding-shoot-holding-hands.jpg", "alt": "Close-up of Talwinder and Ishmeet holding hands, in black and white"}, {"file": "sheffield-pre-wedding-shoot-laughing-over-coffee.jpg", "alt": "Talwinder and Ishmeet laughing together at a café table"}, {"file": "sheffield-pre-wedding-shoot-brushing-back-hair.jpg", "alt": "One of the couple brushing back the other's hair under the trees while they both smile"}, {"file": "sheffield-pre-wedding-shoot-on-a-bench.jpg", "alt": "Talwinder and Ishmeet smiling at each other, one sitting on a wooden bench and one in front of it"}, {"file": "sheffield-pre-wedding-shoot-twirl.jpg", "alt": "Talwinder and Ishmeet mid-twirl beside wild grasses in low sun"}, {"file": "sheffield-pre-wedding-shoot-golden-light.jpg", "alt": "Talwinder and Ishmeet with their foreheads together, backlit by low sun"}, {"file": "sheffield-pre-wedding-shoot-red-door.jpg", "alt": "Talwinder and Ishmeet leaning on either side of a tall red door, reaching for each other's hands"}];
+const photos = [{"file": "lewisham-civil-partnership-couple-behind-blue-flowers.jpg", "alt": "Jessie and Will facing each other during their civil partnership ceremony, seen over blue flowers"}, {"file": "lewisham-civil-partnership-jessie-laughing-with-will.jpg", "alt": "Jessie laughing out loud beside Will during their civil partnership ceremony"}, {"file": "lewisham-civil-partnership-paper-crown.jpg", "alt": "Jessie putting a green paper crown on Will's head"}, {"file": "sheffield-pre-wedding-shoot-couple-walking-up-steps.jpg", "alt": "Talwinder and Ishmeet walking up a path of steps hand in hand in Sheffield"}, {"file": "sheffield-pre-wedding-shoot-twirl.jpg", "alt": "Talwinder and Ishmeet mid-twirl beside wild grasses in low sun"}, {"file": "sheffield-pre-wedding-shoot-red-door.jpg", "alt": "Talwinder and Ishmeet leaning on either side of a tall red door, reaching for each other's hands"}];
 const io = new IntersectionObserver((entries)=>{
   entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
 },{threshold:0.15});
@@ -1028,7 +982,7 @@ document.querySelectorAll('.frame.reveal').forEach(f=>io.observe(f));
 const lightbox=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbMeta=document.getElementById('lbMeta');
 let current=0;
 function openLB(i){ current=i; const p=photos[i]; lbImg.src='/images/'+p.file; lbImg.alt=p.alt;
-  lbMeta.textContent='FR.'+String(i+1).padStart(2,'0')+' — '+p.alt; lightbox.classList.add('open'); }
+  lbMeta.textContent=p.alt; lightbox.classList.add('open'); }
 function closeLB(){ lightbox.classList.remove('open'); }
 function nav(d){ openLB((current+d+photos.length)%photos.length); }
 document.querySelectorAll('.filmstrip').forEach(s=>s.addEventListener('click',e=>{ const f=e.target.closest('.frame'); if(f) openLB(+f.dataset.index); }));
