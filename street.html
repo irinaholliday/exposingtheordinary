@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Street Photography Nottingham &amp; Beyond | Irina Holliday</title>
-<meta name="description" content="Candid street photography from Nottingham and beyond by Irina Holliday. 18 frames from the field. Prints and licensing available."/>
+<meta name="description" content="Candid street photography from Nottingham and beyond by Irina Holliday. 18 frames, including a jurors' pick in the Street Photographers Foundation Awards 2026. Prints and licensing available."/>
 <link rel="canonical" href="https://exposingtheordinary.com/street.html"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
 <meta name="theme-color" content="#0B0B0D"/>
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="Exposing the Ordinary"/>
 <meta property="og:locale" content="en_GB"/>
 <meta property="og:title" content="Street Photography Nottingham &amp; Beyond | Irina Holliday"/>
-<meta property="og:description" content="Candid street photography from Nottingham and beyond by Irina Holliday. 18 frames from the field. Prints and licensing available."/>
+<meta property="og:description" content="Candid street photography from Nottingham and beyond by Irina Holliday. 18 frames, including a jurors' pick in the Street Photographers Foundation Awards 2026. Prints and licensing available."/>
 <meta property="og:url" content="https://exposingtheordinary.com/street.html"/>
 <meta property="og:image" content="https://exposingtheordinary.com/images/og-street.jpg"/>
 <meta property="og:image:width" content="1200"/>
@@ -560,6 +560,18 @@
   }
 
   @media (max-width:640px){ .nav-long{display:none;} }
+  /* Award feature */
+  .award{display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start;margin-bottom:90px;padding-bottom:90px;border-bottom:1px solid var(--line);}
+  .award-photo{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;}
+  .award-photo img{display:block;width:100%;height:auto;}
+  .award-photo:focus-visible{outline:2px solid var(--red);outline-offset:4px;}
+  .award .label{color:var(--red);margin-bottom:18px;}
+  .award h2{font-size:clamp(44px,6vw,88px);margin-bottom:22px;}
+  .award p{color:var(--ink-dim);font-size:19px;max-width:44ch;}
+  .award p + p{margin-top:22px;}
+  .award p a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:3px;}
+  @media (max-width:760px){ .award{grid-template-columns:1fr;gap:28px;margin-bottom:60px;padding-bottom:60px;} }
+  .fno-award{color:var(--red);}
   /* Add to Event badge */
   footer{align-items:center;gap:18px;}
   .foot-right{display:flex;align-items:center;gap:22px;}
@@ -601,6 +613,18 @@
     </div>
     <div class="count mono">18 frames selected</div>
   </div>
+
+  <section class="award" aria-labelledby="award-h">
+    <button class="award-photo" id="awardPhoto" type="button" aria-label="View Modern renaissance larger">
+      <img src="images/street-photography-face-glimpsed-through-rain-speckled-glass.jpg" alt="Modern renaissance: a face glimpsed through rain-speckled glass and houseplant leaves" width="1067" height="1600" fetchpriority="high">
+    </button>
+    <div>
+      <div class="label mono">— Jurors' pick 2026</div>
+      <h2 class="display" id="award-h">Modern renaissance</h2>
+      <p>Chosen as one of the jurors' picks in the Street Photographers Foundation Awards 2026, and used as the cover of their winners announcement on Instagram.</p>
+      <p><a class="mono" href="https://streetphotographersfoundation.com/street-photography-foundation-awards-2026-winner-second-edition/" rel="noopener">See the winners and jurors' picks →</a></p>
+    </div>
+  </section>
 
   <div class="event-group">
     <div class="event-group-head">
@@ -645,7 +669,7 @@ const eventGroups = [
     {file:"street-photography-two-men-beneath-red-no-entry-sign.jpg", alt:"Two men walking beneath a red no-entry sign near a red brick building"},
     {file:"street-photography-close-up-bicycle-with-church-spire.jpg", alt:"Close-up of a bicycle with a church spire and reflection in the background"},
     {file:"street-photography-silhouetted-figure-before-council-house.jpg", alt:"Silhouetted figure sitting before a domed council house building"},
-    {file:"street-photography-face-glimpsed-through-rain-speckled-glass.jpg", alt:"Face glimpsed through rain-speckled glass and houseplant leaves"},
+    {file:"street-photography-face-glimpsed-through-rain-speckled-glass.jpg", alt:"Face glimpsed through rain-speckled glass and houseplant leaves", award:"Jurors' pick 2026"},
     {file:"street-photography-aerial-view-man-walking-with-reflection.jpg", alt:"Aerial view of a man walking with his reflection below"},
     {file:"street-photography-warehouse-facade-reading-waterways.jpg", alt:"Warehouse facade reading Waterways, shot through a wire fence"}
   ]}
@@ -666,7 +690,7 @@ eventGroups.forEach((group) => {
       <div class="sprocket-row">${Array(10).fill('<span></span>').join('')}</div>
       <div class="img-wrap"><img src="images/${p.file}" alt="${p.alt}" loading="lazy"></div>
       <div class="meta">
-        <span class="mono fno-index">FR.${String(i+1).padStart(2,'0')}</span>
+        <span class="mono fno-index">FR.${String(i+1).padStart(2,'0')}</span>${p.award ? `<span class="mono fno-award">${p.award}</span>` : ''}
       </div>
     `;
     strip.appendChild(frame);
@@ -700,7 +724,7 @@ function openLB(i){
   const p = allPhotos[i];
   lbImg.src = `images/${p.file}`;
   lbImg.alt = p.alt;
-  lbMeta.textContent = `FR.${String(i+1).padStart(2,'0')} — ${p.category}`;
+  lbMeta.textContent = `FR.${String(i+1).padStart(2,'0')} — ${p.award ? `Modern renaissance · ${p.award}` : p.category}`;
   lightbox.classList.add('open');
 }
 function closeLB(){ lightbox.classList.remove('open'); }
@@ -709,6 +733,7 @@ function nav(dir){
   openLB(current);
 }
 
+document.getElementById('awardPhoto').addEventListener('click', ()=>openLB(allPhotos.findIndex(p=>p.award)));
 document.getElementById('lbClose').addEventListener('click', closeLB);
 document.getElementById('lbPrev').addEventListener('click', ()=>nav(-1));
 document.getElementById('lbNext').addEventListener('click', ()=>nav(1));

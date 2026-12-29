@@ -285,14 +285,28 @@
   .hero-press{margin-top:30px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 0;}
   .hero-press span{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--ink-dim);margin-right:16px;}
   .hero-press a{font-family:'Bebas Neue', sans-serif;font-size:clamp(24px,2vw,30px);letter-spacing:0.04em;color:#F3EEE4;text-decoration:none;border-bottom:1px solid transparent;transition:color .2s ease,border-color .2s ease;line-height:1.1;}
+  .preview-tile:has(.tile-tag){position:relative;}
+  .tile-tag{position:absolute;left:12px;bottom:12px;z-index:2;background:var(--red);color:#fff;font-size:10px;letter-spacing:0.12em;padding:6px 10px;}
+  .hero-award{display:flex;align-items:center;gap:14px;margin-top:24px;text-decoration:none;align-self:flex-start;}
+  .hero .hero-award img{position:static;display:block;width:60px;height:60px;flex:none;object-fit:contain;filter:none;opacity:1;transform:none;animation:none;}
+  .hero-award strong{display:block;font-size:clamp(24px,2vw,30px);letter-spacing:0.04em;line-height:1;color:#F3EEE4;}
+  .hero-award .mono{display:block;margin-top:6px;font-size:10px;letter-spacing:0.12em;color:var(--ink-dim);}
+  .hero-award:hover strong{color:#fff;}
+  .hero-award:hover .mono{color:var(--ink);}
+  @media (min-width:1100px){
+    /* sits above the review: review offset + its height (4 lines of quote + stars and name) + gap */
+    .hero{--star-bottom:clamp(120px,15vh,170px);}
+    .hero-award{position:absolute;right:5vw;bottom:calc(var(--star-bottom) + 4 * clamp(28px,3vw,50px) + 62px + 34px);margin:0;flex-direction:row-reverse;text-align:right;}
+  }
+  @media (min-width:1100px) and (max-width:1250px){ .hero-award .mono{max-width:160px;margin-left:auto;} }
+  @media (min-width:1100px) and (max-height:780px){ .hero{--star-bottom:96px;} .hero .hero-award img{width:52px;height:52px;} }
   .hero-press a:hover{color:#fff;border-bottom-color:var(--red);}
   .hero-press i{font-style:normal;color:var(--red);margin:0 12px;font-size:20px;}
   @media (min-width:1100px){
-    .hero-star{position:absolute;right:5vw;bottom:clamp(120px,15vh,170px);align-items:flex-end;text-align:right;}
+    .hero-star{position:absolute;right:5vw;bottom:var(--star-bottom);align-items:flex-end;text-align:right;}
   }
   @media (min-width:901px) and (max-height:780px){
     .hero .hero-content{padding-bottom:36px;padding-top:108px;}
-    .hero-star{bottom:96px !important;}
     .hero .hero-cta{margin-top:24px;}
     .hero p.sub{margin-top:12px;}
   }
@@ -827,6 +841,10 @@
 <a class="btn btn-ghost mono" href="#contact">Get in touch</a>
 </div>
 <p class="hero-press"><span class="mono">As featured in</span><a href="https://fujilove.com/fujilove-magazine-january-2026/" rel="noopener">Fujilove</a><i aria-hidden="true">·</i><a href="https://leftlion.co.uk/features/?tag=magazine" rel="noopener">LeftLion</a><i aria-hidden="true">·</i><a href="https://www.instagram.com/visitnotts/" rel="noopener">Visit Notts</a></p>
+<a class="hero-award" href="https://streetphotographersfoundation.com/street-photography-foundation-awards-2026-winner-second-edition/" rel="noopener">
+<img src="images/street-photographers-foundation-logo.png" alt="Street Photographers Foundation" width="192" height="192"/>
+<span><strong class="display">Jurors' pick 2026</strong><span class="mono">Street Photographers Foundation Awards</span></span>
+</a>
 </div>
 </section>
 <section class="intro">
@@ -867,7 +885,7 @@
 <button aria-label="Scroll street photographs left" class="preview-arrow preview-prev" type="button">←</button>
 <button aria-label="Scroll street photographs right" class="preview-arrow preview-next" type="button">→</button>
 </div>
-<div aria-label="Street photography previews" class="preview-grid"><a class="preview-tile" href="street.html"><img alt="Street scene through a café window framed by leaves" decoding="async" loading="lazy" src="images/home/street-scene-through-a-caf-window-framed.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Top-down street scene with a person beside wrapped flowers" decoding="async" loading="lazy" src="images/home/top-down-street-scene-with-a-person.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Person reading a newspaper in warm café light" decoding="async" loading="lazy" src="images/home/person-reading-a-newspaper-in-warm-caf.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Street portrait of a flag seller in city sunlight" decoding="async" loading="lazy" src="images/home/street-portrait-of-a-flag-seller-in.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Neon-lit city corner at night in Japan" decoding="async" loading="lazy" src="images/home/neon-lit-city-corner-at-night-in.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Layered street reflections at dusk" decoding="async" loading="lazy" src="images/home/layered-street-reflections-at-dusk.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Rainy window with the words Take Away and a shadowed figure" decoding="async" loading="lazy" src="images/home/rainy-window-with-the-words-take-away.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Foggy city towers glowing at night" decoding="async" loading="lazy" src="images/home/foggy-city-towers-glowing-at-night.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Commuter seen through a red underground train door" decoding="async" loading="lazy" src="images/home/commuter-seen-through-a-red-underground-train.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Blurred passenger behind a misted transit window" decoding="async" loading="lazy" src="images/home/blurred-passenger-behind-a-misted-transit-window.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Rainy red phone box at night" decoding="async" loading="lazy" src="images/home/rainy-red-phone-box-at-night.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Blue bicycle in the foreground with a church spire beyond" decoding="async" loading="lazy" src="images/home/blue-bicycle-in-the-foreground-with-a.jpg" width="600" height="900"/></a></div>
+<div aria-label="Street photography previews" class="preview-grid"><a class="preview-tile" href="street.html"><img alt="Street scene through a café window framed by leaves" decoding="async" loading="lazy" src="images/home/street-scene-through-a-caf-window-framed.jpg" width="600" height="900"/><span class="tile-tag mono">Jurors' pick 2026</span></a><a class="preview-tile" href="street.html"><img alt="Top-down street scene with a person beside wrapped flowers" decoding="async" loading="lazy" src="images/home/top-down-street-scene-with-a-person.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Person reading a newspaper in warm café light" decoding="async" loading="lazy" src="images/home/person-reading-a-newspaper-in-warm-caf.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Street portrait of a flag seller in city sunlight" decoding="async" loading="lazy" src="images/home/street-portrait-of-a-flag-seller-in.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Neon-lit city corner at night in Japan" decoding="async" loading="lazy" src="images/home/neon-lit-city-corner-at-night-in.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Layered street reflections at dusk" decoding="async" loading="lazy" src="images/home/layered-street-reflections-at-dusk.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Rainy window with the words Take Away and a shadowed figure" decoding="async" loading="lazy" src="images/home/rainy-window-with-the-words-take-away.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Foggy city towers glowing at night" decoding="async" loading="lazy" src="images/home/foggy-city-towers-glowing-at-night.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Commuter seen through a red underground train door" decoding="async" loading="lazy" src="images/home/commuter-seen-through-a-red-underground-train.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Blurred passenger behind a misted transit window" decoding="async" loading="lazy" src="images/home/blurred-passenger-behind-a-misted-transit-window.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Rainy red phone box at night" decoding="async" loading="lazy" src="images/home/rainy-red-phone-box-at-night.jpg" width="600" height="900"/></a><a class="preview-tile" href="street.html"><img alt="Blue bicycle in the foreground with a church spire beyond" decoding="async" loading="lazy" src="images/home/blue-bicycle-in-the-foreground-with-a.jpg" width="600" height="900"/></a></div>
 </div>
 </section>
 <section class="section section-promo" id="promo">
