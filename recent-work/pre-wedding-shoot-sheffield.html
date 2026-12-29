@@ -622,7 +622,10 @@
   .review a.src{display:inline-block;margin-top:14px;color:var(--ink-dim);font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:3px;}
   .review a.src:hover{color:var(--ink);}
   .piece-head .label{color:#F3EEE4;}
-  @media (min-aspect-ratio: 1/1){ .piece-head picture img{object-position:50% 22%;} }
+  /* Same photo on every screen: keep both faces in view when it is cropped */
+  .piece-head picture img{object-position:50% 22%;}
+  @media (max-aspect-ratio: 1/1){ .piece-head picture img{object-position:72% 22%;} }
+  @media (max-width: 640px) and (max-aspect-ratio: 1/1){ .piece-head picture img{object-position:64% 22%;} }
 </style>
 <script type="application/ld+json">
 {
@@ -715,8 +718,7 @@
 <main>
 <section class="piece-head">
   <picture>
-    <source media="(min-aspect-ratio: 1/1)" srcset="/images/sheffield-pre-wedding-shoot-hero-wide.jpg" width="2048" height="1365">
-    <img src="/images/sheffield-pre-wedding-shoot-hero-tall.jpg" alt="Talwinder and Ishmeet smiling at each other during their pre-wedding shoot in Sheffield" width="1199" height="1800" fetchpriority="high">
+    <img src="/images/sheffield-pre-wedding-shoot-hero-wide.jpg" alt="Talwinder and Ishmeet smiling at each other during their pre-wedding shoot in Sheffield" width="2048" height="1365" fetchpriority="high">
   </picture>
   <div class="hero-content">
     <a href="/recent-work.html" class="crumb mono">← Stories</a>
