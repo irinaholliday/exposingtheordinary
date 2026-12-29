@@ -613,6 +613,7 @@
   .frame .meta .who{color:var(--ink-dim);}
   /* Portrait photo as the background: keep the face and leaves in view, darker behind menu and text */
   .piece-head picture img{object-position:50% 20%;}
+  @media (min-aspect-ratio: 1/1){ .piece-head picture img{object-position:50% 72%;} }
   .piece-head::after{background:linear-gradient(180deg, rgba(11,11,13,0.6) 0%, rgba(11,11,13,0.08) 22%, rgba(11,11,13,0.12) 42%, rgba(11,11,13,0.72) 68%, rgba(11,11,13,0.97) 100%);}
   .piece-head .label{color:#F3EEE4;}
   .full-photo{margin-top:44px;}
@@ -636,7 +637,7 @@
       "inLanguage": "en-GB",
       "datePublished": "2026-12-29",
       "image": [
-        "https://exposingtheordinary.com/images/street-photography-face-glimpsed-through-rain-speckled-glass.jpg"
+        "https://exposingtheordinary.com/images/modern-renaissance-irina-holliday.jpg"
       ],
       "author": {
         "@type": "Person",
@@ -649,7 +650,7 @@
       "about": {
         "@type": "Photograph",
         "name": "Modern renaissance",
-        "image": "https://exposingtheordinary.com/images/street-photography-face-glimpsed-through-rain-speckled-glass.jpg",
+        "image": "https://exposingtheordinary.com/images/modern-renaissance-irina-holliday.jpg",
         "dateCreated": "2025-10-25",
         "creator": {
           "@type": "Person",
@@ -718,7 +719,8 @@
 <main>
 <section class="piece-head">
   <picture>
-    <img src="/images/street-photography-face-glimpsed-through-rain-speckled-glass.jpg" alt="A woman's face glimpsed between the leaves of a plant, through a steamed-up café window in Nottingham" width="1067" height="1600" fetchpriority="high">
+    <source media="(min-aspect-ratio: 1/1)" srcset="/images/modern-renaissance-irina-holliday-wide.jpg" width="2000" height="1500">
+    <img src="/images/modern-renaissance-irina-holliday.jpg" alt="A woman's face glimpsed between the leaves of a plant, through a steamed-up café window in Nottingham" width="1200" height="1800" fetchpriority="high">
   </picture>
   <div class="hero-content">
     <a href="/recent-work.html" class="crumb mono">← Stories</a>
@@ -738,7 +740,7 @@
     <li><span class="k">Recognition</span><span class="v"><a href="https://streetphotographersfoundation.com/street-photography-foundation-awards-2026-winner-second-edition/" rel="noopener">Jurors' pick</a>, Street Photographers Foundation Awards 2026</span></li>
   </ul>
   <figure class="full-photo">
-    <button type="button" id="openPhoto" aria-label="View Modern renaissance larger"><img src="/images/street-photography-face-glimpsed-through-rain-speckled-glass.jpg" alt="A woman's face glimpsed between the leaves of a plant, through a steamed-up café window in Nottingham" width="1067" height="1600" loading="lazy"></button>
+    <button type="button" id="openPhoto" aria-label="View Modern renaissance larger"><img src="/images/modern-renaissance-irina-holliday.jpg" alt="A woman's face glimpsed between the leaves of a plant, through a steamed-up café window in Nottingham" width="1200" height="1800" loading="lazy"></button>
     <figcaption class="mono">The full frame</figcaption>
   </figure>
   </div>
@@ -775,7 +777,7 @@
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-const photos = [{"file": "street-photography-face-glimpsed-through-rain-speckled-glass.jpg", "alt": "A woman's face glimpsed between the leaves of a plant, through a steamed-up café window in Nottingham"}];
+const photos = [{"file": "modern-renaissance-irina-holliday.jpg", "alt": "A woman's face glimpsed between the leaves of a plant, through a steamed-up café window in Nottingham"}];
 const io = new IntersectionObserver((entries)=>{
   entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
 },{threshold:0.15});
