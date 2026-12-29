@@ -171,8 +171,8 @@
     .logo-dot{width:4px;height:4px;margin-top:4px;}
     header .brand-sub{font-size:7.5px;gap:5px;letter-spacing:0.06em;}
     .tagline-dot{width:3px;height:3px;}
-    header nav{gap:12px;}
-    header nav a{font-size:8.5px;letter-spacing:0.05em;}
+    header nav{gap:9px;}
+    header nav a{font-size:8.5px;letter-spacing:0.02em;}
     .nav-dot{width:5px;height:5px;margin-left:2px;}
   }
 
@@ -559,9 +559,7 @@
     border-top:1px solid var(--line);
   }
 
-  /* ---------- RECENT WORK ---------- */
-  .nav-short{display:none;}
-  @media (max-width:640px){ .nav-long{display:none;} }
+  /* ---------- STORIES ---------- */
   .crumb{color:var(--ink-dim);text-decoration:none;display:inline-block;margin-bottom:16px;}
   .crumb:hover{color:var(--ink);}
   .piece-head{position:relative;height:100svh;min-height:600px;overflow:hidden;border-bottom:1px solid var(--line);}
@@ -613,18 +611,15 @@
   .ate-badge img{display:block;width:72px;height:72px;}
   @media (max-width:640px){ footer{flex-direction:column;text-align:center;} .foot-right{flex-direction:column;gap:16px;} }
   .frame .meta .who{color:var(--ink-dim);}
-  /* Photo story: the whole frame, uncropped, beside the title */
-  .photo-head{padding:150px 5vw 80px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,100px);align-items:end;border-bottom:1px solid var(--line);}
-  .photo-head .label{color:var(--red);margin-bottom:18px;}
-  .photo-head h1{font-size:clamp(52px,8vw,124px);}
-  .photo-head .stand{font-style:italic;font-size:clamp(18px,2vw,23px);color:var(--ink-dim);max-width:36ch;margin-top:22px;}
-  .photo-head button{all:unset;cursor:zoom-in;display:block;}
-  .photo-head button:focus-visible{outline:2px solid var(--red);outline-offset:4px;}
-  .photo-head button img{display:block;width:auto;height:min(calc(100svh - 190px),860px);min-height:460px;aspect-ratio:1067/1600;}
-  @media (max-width:800px){
-    .photo-head{grid-template-columns:1fr;padding:130px 5vw 56px;}
-    .photo-head button img{width:100%;height:auto;min-height:0;}
-  }
+  /* Portrait photo as the background: keep the face and leaves in view, darker behind menu and text */
+  .piece-head picture img{object-position:50% 20%;}
+  .piece-head::after{background:linear-gradient(180deg, rgba(11,11,13,0.6) 0%, rgba(11,11,13,0.08) 22%, rgba(11,11,13,0.12) 42%, rgba(11,11,13,0.72) 68%, rgba(11,11,13,0.97) 100%);}
+  .piece-head .label{color:#F3EEE4;}
+  .full-photo{margin-top:44px;}
+  .full-photo button{all:unset;cursor:zoom-in;display:block;}
+  .full-photo button:focus-visible{outline:2px solid var(--red);outline-offset:4px;}
+  .full-photo img{display:block;width:100%;height:auto;}
+  .full-photo figcaption{margin-top:12px;color:var(--ink-dim);}
   .lb-nav{display:none;}
 </style>
 <script type="application/ld+json">
@@ -680,7 +675,7 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Recent work",
+          "name": "Stories",
           "item": "https://exposingtheordinary.com/recent-work.html"
         },
         {
@@ -713,7 +708,7 @@
   <nav>
     <a href="/events.html">Events</a>
     <a href="/street.html">Street</a>
-    <a href="/recent-work.html"><span class="nav-long">Recent </span>Work</a>
+    <a href="/recent-work.html">Stories</a>
     <a href="/about.html">About</a>
     <a href="/#contact">Contact</a>
     <span class="nav-dot" aria-hidden="true"></span>
@@ -721,17 +716,20 @@
 </header>
 
 <main>
-<section class="photo-head">
-  <div>
-    <a href="/recent-work.html" class="crumb mono">← Recent work</a>
+<section class="piece-head">
+  <picture>
+    <img src="/images/street-photography-face-glimpsed-through-rain-speckled-glass.jpg" alt="A woman's face glimpsed between the leaves of a plant, through a steamed-up café window in Nottingham" width="1067" height="1600" fetchpriority="high">
+  </picture>
+  <div class="hero-content">
+    <a href="/recent-work.html" class="crumb mono">← Stories</a>
     <div class="label mono">Street · Nottingham · October 2025</div>
     <h1 class="display">Modern renaissance</h1>
     <p class="stand">A steamed-up window, a plant and a quick smile. The story behind my jurors' pick.</p>
   </div>
-  <button type="button" id="openPhoto" aria-label="View Modern renaissance larger"><img src="/images/street-photography-face-glimpsed-through-rain-speckled-glass.jpg" alt="A woman's face glimpsed between the leaves of a plant, through a steamed-up café window in Nottingham" width="1067" height="1600" fetchpriority="high"></button>
 </section>
 
 <section class="piece-body" style="border-bottom:none;">
+  <div>
   <ul class="facts" aria-label="Photo details">
     <li><span class="k">Photo</span><span class="v">Modern renaissance</span></li>
     <li><span class="k">Taken</span><span class="v">25 October 2025</span></li>
@@ -739,6 +737,11 @@
     <li><span class="k">Challenge</span><span class="v">Patterns</span></li>
     <li><span class="k">Recognition</span><span class="v"><a href="https://streetphotographersfoundation.com/street-photography-foundation-awards-2026-winner-second-edition/" rel="noopener">Jurors' pick</a>, Street Photographers Foundation Awards 2026</span></li>
   </ul>
+  <figure class="full-photo">
+    <button type="button" id="openPhoto" aria-label="View Modern renaissance larger"><img src="/images/street-photography-face-glimpsed-through-rain-speckled-glass.jpg" alt="A woman's face glimpsed between the leaves of a plant, through a steamed-up café window in Nottingham" width="1067" height="1600" loading="lazy"></button>
+    <figcaption class="mono">The full frame</figcaption>
+  </figure>
+  </div>
 
   <div class="story">
     <p>On 25 October 2025 I'd been doing street photography for exactly one year. Or any photography, for that matter! I was out on a photo walk with a local photographers' group in Nottingham, and the challenge for the day was <strong>patterns</strong>. So that's what I was supposed to be looking for.</p>
