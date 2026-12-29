@@ -612,7 +612,8 @@
   @media (max-width:640px){ footer{flex-direction:column;text-align:center;} .foot-right{flex-direction:column;gap:16px;} }
   .frame .meta .who{color:var(--ink-dim);}
   /* Couple stand on the right of the wide photo: keep them in view when it is cropped */
-  @media (min-aspect-ratio: 1/1){ .piece-head picture img{object-position:85% 25%;} }
+  .piece-head picture img{object-position:85% 25%;}
+  @media (max-aspect-ratio: 1/1){ .piece-head picture img{object-position:92% 25%;} }
   .piece-head .label{color:#F3EEE4;}
 </style>
 <script type="application/ld+json">
@@ -706,8 +707,7 @@
 <main>
 <section class="piece-head">
   <picture>
-    <source media="(min-aspect-ratio: 1/1)" srcset="/images/lewisham-civil-partnership-hero-wide.jpg" width="2400" height="1600">
-    <img src="/images/lewisham-civil-partnership-hero-tall.jpg" alt="Jessie and Will in suits, smiling at a phone together after their civil partnership in Lewisham" width="1200" height="1800" fetchpriority="high">
+    <img src="/images/lewisham-civil-partnership-hero-wide.jpg" alt="Jessie and Will in suits, smiling at a phone together after their civil partnership in Lewisham" width="2400" height="1600" fetchpriority="high">
   </picture>
   <div class="hero-content">
     <a href="/recent-work.html" class="crumb mono">← Stories</a>
