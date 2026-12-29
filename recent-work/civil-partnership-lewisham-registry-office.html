@@ -162,6 +162,10 @@
   }
   header nav a:hover{opacity:0.6;}
 
+  @media (max-width:860px){ header nav{gap:18px;} header nav a{letter-spacing:0.08em;} }
+  @media (max-width:860px){ header nav{gap:18px;} header nav a{letter-spacing:0.08em;} }
+  @media (max-width:860px){ header nav{gap:18px;} header nav a{letter-spacing:0.08em;} }
+  @media (max-width:860px){ header nav{gap:18px;} header nav a{letter-spacing:0.08em;} }
   @media (max-width:640px){
     header{padding:16px 4vw;}
     .logo{gap:5px;}
@@ -171,9 +175,9 @@
     .logo-dot{width:4px;height:4px;margin-top:4px;}
     header .brand-sub{font-size:7.5px;gap:5px;letter-spacing:0.06em;}
     .tagline-dot{width:3px;height:3px;}
-    header nav{gap:9px;}
-    header nav a{font-size:8.5px;letter-spacing:0.02em;}
-    .nav-dot{width:5px;height:5px;margin-left:2px;}
+    header nav{display:grid;grid-template-columns:repeat(3,auto);gap:12px 16px;}
+    header nav a{font-size:9.5px;letter-spacing:0.05em;}
+    .nav-dot{display:none;}
   }
 
   /* ---------- HERO ---------- */
@@ -696,6 +700,7 @@
   </a>
   <nav>
     <a href="/events.html">Events</a>
+    <a href="/weddings.html">Weddings</a>
     <a href="/street.html">Street</a>
     <a href="/recent-work.html">Stories</a>
     <a href="/about.html">About</a>
@@ -741,7 +746,7 @@
       <div class="label mono">— The frames</div>
       <h2 class="display" id="gal-h">From the day</h2>
     </div>
-    <div class="count mono">12 frames selected</div>
+    <div class="count mono">15 frames selected</div>
   </div>
   <div class="filmstrip">
     <figure class="frame reveal" data-index="0">
@@ -754,7 +759,7 @@
     </figure>
     <figure class="frame reveal" data-index="1">
       <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-jessie-laughing-with-will.jpg" alt="Jessie laughing out loud beside Will during their civil partnership ceremony" width="1600" height="1066" loading="lazy"></div>
+      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-couple-behind-blue-flowers.jpg" alt="Jessie and Will facing each other during their civil partnership ceremony, seen over blue flowers" width="1066" height="1600" loading="lazy"></div>
       <figcaption class="meta">
         <span class="mono fno-index">FR.02</span>
         <span class="mono who">The ceremony</span>
@@ -762,7 +767,7 @@
     </figure>
     <figure class="frame reveal" data-index="2">
       <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-hands-during-ceremony.jpg" alt="Close-up of Jessie and Will's hands as they stand side by side in their suits during the ceremony" width="1600" height="1066" loading="lazy"></div>
+      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-jessie-laughing-with-will.jpg" alt="Jessie laughing out loud beside Will during their civil partnership ceremony" width="1600" height="1066" loading="lazy"></div>
       <figcaption class="meta">
         <span class="mono fno-index">FR.03</span>
         <span class="mono who">The ceremony</span>
@@ -770,73 +775,97 @@
     </figure>
     <figure class="frame reveal" data-index="3">
       <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-first-kiss.jpg" alt="Jessie and Will kissing at the end of their civil partnership ceremony while a guest claps" width="1066" height="1600" loading="lazy"></div>
+      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-hands-during-ceremony.jpg" alt="Close-up of Jessie and Will's hands as they stand side by side in their suits during the ceremony" width="1600" height="1066" loading="lazy"></div>
       <figcaption class="meta">
         <span class="mono fno-index">FR.04</span>
-        <span class="mono who">The kiss</span>
+        <span class="mono who">The ceremony</span>
       </figcaption>
     </figure>
     <figure class="frame reveal" data-index="4">
       <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-signing.jpg" alt="Will signing the paperwork while Jessie smiles beside him" width="1600" height="1066" loading="lazy"></div>
+      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-first-kiss.jpg" alt="Jessie and Will kissing at the end of their civil partnership ceremony while a guest claps" width="1066" height="1600" loading="lazy"></div>
       <figcaption class="meta">
         <span class="mono fno-index">FR.05</span>
-        <span class="mono who">The signing</span>
+        <span class="mono who">The kiss</span>
       </figcaption>
     </figure>
     <figure class="frame reveal" data-index="5">
       <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-kiss-by-patterned-wallpaper.jpg" alt="Jessie and Will kissing in front of silver patterned wallpaper at Lewisham registry office" width="1600" height="1066" loading="lazy"></div>
+      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-signing.jpg" alt="Will signing the paperwork while Jessie smiles beside him" width="1600" height="1066" loading="lazy"></div>
       <figcaption class="meta">
         <span class="mono fno-index">FR.06</span>
-        <span class="mono who">Jessie &amp; Will</span>
+        <span class="mono who">The signing</span>
       </figcaption>
     </figure>
     <figure class="frame reveal" data-index="6">
       <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-facetime-with-mum.jpg" alt="Jessie and Will smiling as they hold up a phone with Jessie's mum on FaceTime from the States" width="1600" height="1066" loading="lazy"></div>
+      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-kiss-by-patterned-wallpaper.jpg" alt="Jessie and Will kissing in front of silver patterned wallpaper at Lewisham registry office" width="1600" height="1066" loading="lazy"></div>
       <figcaption class="meta">
         <span class="mono fno-index">FR.07</span>
-        <span class="mono who">With Jessie's mum</span>
+        <span class="mono who">Jessie &amp; Will</span>
       </figcaption>
     </figure>
     <figure class="frame reveal" data-index="7">
       <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-pub-table.jpg" style="object-position:60% 50%" alt="Pub table with “Jessie@16:00” written on it, next to Christmas crackers" width="1600" height="1066" loading="lazy"></div>
+      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-black-and-white-portrait.jpg" alt="Black and white portrait of Jessie and Will in their suits, smiling at the camera" width="1600" height="1066" loading="lazy"></div>
       <figcaption class="meta">
         <span class="mono fno-index">FR.08</span>
-        <span class="mono who">The pub</span>
+        <span class="mono who">Jessie &amp; Will</span>
       </figcaption>
     </figure>
     <figure class="frame reveal" data-index="8">
       <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-pulling-a-cracker.jpg" alt="Will grinning as he pulls a Christmas cracker at the pub" width="1600" height="1066" loading="lazy"></div>
+      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-selfie-on-bench.jpg" alt="Will sitting on Jessie's lap on a bench while they take a selfie" width="1066" height="1600" loading="lazy"></div>
       <figcaption class="meta">
         <span class="mono fno-index">FR.09</span>
-        <span class="mono who">The cracker</span>
+        <span class="mono who">The selfie</span>
       </figcaption>
     </figure>
     <figure class="frame reveal" data-index="9">
       <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-paper-crown.jpg" alt="Jessie putting a green paper crown on Will's head" width="1066" height="1600" loading="lazy"></div>
+      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-facetime-with-mum.jpg" alt="Jessie and Will smiling as they hold up a phone with Jessie's mum on FaceTime from the States" width="1600" height="1066" loading="lazy"></div>
       <figcaption class="meta">
         <span class="mono fno-index">FR.10</span>
-        <span class="mono who">The crown</span>
+        <span class="mono who">With Jessie's mum</span>
       </figcaption>
     </figure>
     <figure class="frame reveal" data-index="10">
       <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-drinks-at-the-pub.jpg" alt="Jessie and Will knocking back drinks together at the pub" width="1600" height="1066" loading="lazy"></div>
+      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-pub-table.jpg" style="object-position:60% 50%" alt="Pub table with “Jessie@16:00” written on it, next to Christmas crackers" width="1600" height="1066" loading="lazy"></div>
       <figcaption class="meta">
         <span class="mono fno-index">FR.11</span>
-        <span class="mono who">Cheers</span>
+        <span class="mono who">The pub</span>
       </figcaption>
     </figure>
     <figure class="frame reveal" data-index="11">
       <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-hug-in-paper-crown.jpg" alt="Jessie in a green paper crown, laughing as she hugs a guest at the pub" width="1066" height="1600" loading="lazy"></div>
+      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-pulling-a-cracker.jpg" alt="Will grinning as he pulls a Christmas cracker at the pub" width="1600" height="1066" loading="lazy"></div>
       <figcaption class="meta">
         <span class="mono fno-index">FR.12</span>
+        <span class="mono who">The cracker</span>
+      </figcaption>
+    </figure>
+    <figure class="frame reveal" data-index="12">
+      <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-paper-crown.jpg" alt="Jessie putting a green paper crown on Will's head" width="1066" height="1600" loading="lazy"></div>
+      <figcaption class="meta">
+        <span class="mono fno-index">FR.13</span>
+        <span class="mono who">The crown</span>
+      </figcaption>
+    </figure>
+    <figure class="frame reveal" data-index="13">
+      <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-drinks-at-the-pub.jpg" alt="Jessie and Will knocking back drinks together at the pub" width="1600" height="1066" loading="lazy"></div>
+      <figcaption class="meta">
+        <span class="mono fno-index">FR.14</span>
+        <span class="mono who">Cheers</span>
+      </figcaption>
+    </figure>
+    <figure class="frame reveal" data-index="14">
+      <div class="sprocket-row"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="img-wrap"><img src="/images/lewisham-civil-partnership-hug-in-paper-crown.jpg" alt="Jessie in a green paper crown, laughing as she hugs a guest at the pub" width="1066" height="1600" loading="lazy"></div>
+      <figcaption class="meta">
+        <span class="mono fno-index">FR.15</span>
         <span class="mono who">The hug</span>
       </figcaption>
     </figure>
@@ -864,7 +893,7 @@
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
-const photos = [{"file": "lewisham-civil-partnership-jessie-and-will-in-corridor.jpg", "alt": "Jessie and Will facing each other in the corridor at Lewisham registry office before their civil partnership"}, {"file": "lewisham-civil-partnership-jessie-laughing-with-will.jpg", "alt": "Jessie laughing out loud beside Will during their civil partnership ceremony"}, {"file": "lewisham-civil-partnership-hands-during-ceremony.jpg", "alt": "Close-up of Jessie and Will's hands as they stand side by side in their suits during the ceremony"}, {"file": "lewisham-civil-partnership-first-kiss.jpg", "alt": "Jessie and Will kissing at the end of their civil partnership ceremony while a guest claps"}, {"file": "lewisham-civil-partnership-signing.jpg", "alt": "Will signing the paperwork while Jessie smiles beside him"}, {"file": "lewisham-civil-partnership-kiss-by-patterned-wallpaper.jpg", "alt": "Jessie and Will kissing in front of silver patterned wallpaper at Lewisham registry office"}, {"file": "lewisham-civil-partnership-facetime-with-mum.jpg", "alt": "Jessie and Will smiling as they hold up a phone with Jessie's mum on FaceTime from the States"}, {"file": "lewisham-civil-partnership-pub-table.jpg", "alt": "Pub table with “Jessie@16:00” written on it, next to Christmas crackers"}, {"file": "lewisham-civil-partnership-pulling-a-cracker.jpg", "alt": "Will grinning as he pulls a Christmas cracker at the pub"}, {"file": "lewisham-civil-partnership-paper-crown.jpg", "alt": "Jessie putting a green paper crown on Will's head"}, {"file": "lewisham-civil-partnership-drinks-at-the-pub.jpg", "alt": "Jessie and Will knocking back drinks together at the pub"}, {"file": "lewisham-civil-partnership-hug-in-paper-crown.jpg", "alt": "Jessie in a green paper crown, laughing as she hugs a guest at the pub"}];
+const photos = [{"file": "lewisham-civil-partnership-jessie-and-will-in-corridor.jpg", "alt": "Jessie and Will facing each other in the corridor at Lewisham registry office before their civil partnership"}, {"file": "lewisham-civil-partnership-couple-behind-blue-flowers.jpg", "alt": "Jessie and Will facing each other during their civil partnership ceremony, seen over blue flowers"}, {"file": "lewisham-civil-partnership-jessie-laughing-with-will.jpg", "alt": "Jessie laughing out loud beside Will during their civil partnership ceremony"}, {"file": "lewisham-civil-partnership-hands-during-ceremony.jpg", "alt": "Close-up of Jessie and Will's hands as they stand side by side in their suits during the ceremony"}, {"file": "lewisham-civil-partnership-first-kiss.jpg", "alt": "Jessie and Will kissing at the end of their civil partnership ceremony while a guest claps"}, {"file": "lewisham-civil-partnership-signing.jpg", "alt": "Will signing the paperwork while Jessie smiles beside him"}, {"file": "lewisham-civil-partnership-kiss-by-patterned-wallpaper.jpg", "alt": "Jessie and Will kissing in front of silver patterned wallpaper at Lewisham registry office"}, {"file": "lewisham-civil-partnership-black-and-white-portrait.jpg", "alt": "Black and white portrait of Jessie and Will in their suits, smiling at the camera"}, {"file": "lewisham-civil-partnership-selfie-on-bench.jpg", "alt": "Will sitting on Jessie's lap on a bench while they take a selfie"}, {"file": "lewisham-civil-partnership-facetime-with-mum.jpg", "alt": "Jessie and Will smiling as they hold up a phone with Jessie's mum on FaceTime from the States"}, {"file": "lewisham-civil-partnership-pub-table.jpg", "alt": "Pub table with “Jessie@16:00” written on it, next to Christmas crackers"}, {"file": "lewisham-civil-partnership-pulling-a-cracker.jpg", "alt": "Will grinning as he pulls a Christmas cracker at the pub"}, {"file": "lewisham-civil-partnership-paper-crown.jpg", "alt": "Jessie putting a green paper crown on Will's head"}, {"file": "lewisham-civil-partnership-drinks-at-the-pub.jpg", "alt": "Jessie and Will knocking back drinks together at the pub"}, {"file": "lewisham-civil-partnership-hug-in-paper-crown.jpg", "alt": "Jessie in a green paper crown, laughing as she hugs a guest at the pub"}];
 const io = new IntersectionObserver((entries)=>{
   entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
 },{threshold:0.15});
