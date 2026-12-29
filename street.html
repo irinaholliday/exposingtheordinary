@@ -562,7 +562,7 @@
   @media (max-width:640px){ .nav-long{display:none;} }
   /* Award feature */
   .award{display:grid;grid-template-columns:minmax(0,0.7fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:start;margin-bottom:90px;padding-bottom:90px;border-bottom:1px solid var(--line);}
-  .award-photo{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;}
+  .award-photo{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;}
   .award-photo img{display:block;width:100%;height:auto;}
   .award-photo:focus-visible{outline:2px solid var(--red);outline-offset:4px;}
   .award .label{color:var(--red);margin-bottom:18px;}
@@ -571,7 +571,14 @@
   .award p + p{margin-top:22px;}
   .award p a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:3px;}
   @media (max-width:760px){ .award{grid-template-columns:1fr;gap:28px;margin-bottom:60px;padding-bottom:60px;} }
-  .fno-award{color:var(--red);}
+  .photo-badge{position:absolute;left:12px;bottom:12px;z-index:2;display:flex;align-items:center;pointer-events:none;}
+  .photo-badge img.photo-badge-logo{position:relative;z-index:1;display:block;width:52px;height:52px;flex:none;aspect-ratio:auto;object-fit:contain;transform:none;filter:none;}
+  .photo-badge .mono{background:var(--red);color:#fff;font-size:10px;line-height:1.2;letter-spacing:0.12em;white-space:nowrap;margin-left:-14px;padding:7px 11px 7px 22px;}
+  .frame .img-wrap:has(.photo-badge){position:relative;}
+  .photo-badge-lg{left:20px;bottom:20px;}
+  .photo-badge-lg img.photo-badge-logo{width:76px;height:76px;}
+  .photo-badge-lg .mono{font-size:12px;margin-left:-18px;padding:9px 15px 9px 28px;}
+  @media (max-width:760px){ .photo-badge-lg{left:14px;bottom:14px;} .photo-badge-lg img.photo-badge-logo{width:62px;height:62px;} .photo-badge-lg .mono{font-size:11px;} }
   /* Add to Event badge */
   footer{align-items:center;gap:18px;}
   .foot-right{display:flex;align-items:center;gap:22px;}
@@ -617,6 +624,7 @@
   <section class="award" aria-labelledby="award-h">
     <button class="award-photo" id="awardPhoto" type="button" aria-label="View Modern renaissance larger">
       <img src="images/street-photography-face-glimpsed-through-rain-speckled-glass.jpg" alt="Modern renaissance: a face glimpsed through rain-speckled glass and houseplant leaves" width="1067" height="1600" fetchpriority="high">
+      <span class="photo-badge photo-badge-lg"><img class="photo-badge-logo" src="images/street-photographers-foundation-logo.png" alt="" width="192" height="192"/><span class="mono">Jurors' pick 2026</span></span>
     </button>
     <div>
       <div class="label mono">— Jurors' pick 2026</div>
@@ -689,9 +697,9 @@ eventGroups.forEach((group) => {
     frame.dataset.index = i;
     frame.innerHTML = `
       <div class="sprocket-row">${Array(10).fill('<span></span>').join('')}</div>
-      <div class="img-wrap"><img src="images/${p.file}" alt="${p.alt}" loading="lazy"></div>
+      <div class="img-wrap"><img src="images/${p.file}" alt="${p.alt}" loading="lazy">${p.award ? `<span class="photo-badge"><img class="photo-badge-logo" src="images/street-photographers-foundation-logo.png" alt="" width="192" height="192"><span class="mono">${p.award}</span></span>` : ''}</div>
       <div class="meta">
-        <span class="mono fno-index">FR.${String(i+1).padStart(2,'0')}</span>${p.award ? `<span class="mono fno-award">${p.award}</span>` : ''}
+        <span class="mono fno-index">FR.${String(i+1).padStart(2,'0')}</span>
       </div>
     `;
     strip.appendChild(frame);

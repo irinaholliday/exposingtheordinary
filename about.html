@@ -639,6 +639,12 @@
     .about-hero .portrait{order:-1;height:78svh;border-left:0;border-bottom:1px solid var(--line);}
     .about-hero .hero-text{padding:40px 5vw 56px;}
   }
+  .hero-award{display:flex;align-items:center;gap:14px;margin-top:28px;text-decoration:none;width:fit-content;}
+  .hero-award img{display:block;width:60px;height:60px;flex:none;}
+  .hero-award strong{display:block;font-weight:400;font-size:clamp(24px,2vw,30px);letter-spacing:0.04em;line-height:1;color:#F3EEE4;}
+  .hero-award .mono{display:block;margin-top:6px;font-size:10px;letter-spacing:0.12em;color:#d8d4cc;}
+  .hero-award:hover strong,.hero-award:hover .mono{color:#fff;}
+  @media (min-width:900px){ .hero-award{position:absolute;right:5vw;bottom:64px;margin:0;flex-direction:row-reverse;text-align:right;} }
   .about-story h2{font-size:clamp(30px,3.4vw,44px);margin:54px 0 16px;}
   .about-story h2:first-child{margin-top:0;}
   .expect{padding:90px 5vw;border-bottom:1px solid var(--line);}
@@ -733,6 +739,10 @@
     <div class="label mono">About · Nottingham, UK</div>
     <h1 class="display">Irina Holliday</h1>
     <p class="stand">Candid event, promo and street photographer, and the person behind Exposing the Ordinary. Nottingham based. Rarely home.</p>
+<a class="hero-award" href="/recent-work/modern-renaissance-street-photo-nottingham.html">
+<img src="/images/street-photographers-foundation-logo.png" alt="Street Photographers Foundation" width="192" height="192"/>
+<span><strong class="display">Jurors' pick 2026</strong><span class="mono">Street Photographers Foundation Awards</span></span>
+</a>
   </div>
 </section>
 
